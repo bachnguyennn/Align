@@ -95,8 +95,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             }
         }
         String detail = "The request body is not valid JSON for this endpoint.";
-        if (ex.getCause() instanceof UnrecognizedPropertyException unknown) {
-            detail = "Unknown field '" + jsonPath(unknown) + "'.";
+        if (ex.getCause() instanceof UnrecognizedPropertyException) {
+            // The client's name for an unknown field is not repeated (it may hold personal data).
+            detail = "Unknown field.";
         } else if (ex.getCause() instanceof JsonMappingException mapping && !mapping.getPath().isEmpty()) {
             detail = "Invalid value or type for field '" + jsonPath(mapping) + "'.";
         } else if (ex.getCause() == null) {

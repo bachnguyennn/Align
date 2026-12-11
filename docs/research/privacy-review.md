@@ -297,8 +297,8 @@ The "Data on the server" table above already covers all four tables.
 | OR-3: the server speaks plain HTTP. TLS, HSTS and proxy settings are not defined in code. `application.yml` falls back to the local database password `align` if the environment variable is missing | medium | Backend + Lead | 14 |
 | OR-4: database backups and their retention are not defined, so erased rows may survive in backups (R-15) | low | Lead | 15 |
 | OR-5: no automatic expiry, and no log retention is defined. Logs can keep session UUIDs after erase (R-08, §8 question 2) | low | Lead | 15 |
-| OR-6: a database error (for example a unique key violation on `device_id, session_id`) was logged at ERROR with the key values by Hibernate `SqlExceptionHelper` (seen on H2). Branch `NEEDS_CRIS_REVIEW/server-db-error-log-test` turns that logger off and adds `DatabaseErrorLogTest`. Test added, result on PostgreSQL to be read from CI; not closed | low | Backend | 38 |
-| OR-7: error bodies echo the names of client-sent JSON fields (`Unknown field '...'`) | low | Backend | needs issue |
+| OR-6: fixed. A database error (for example a unique key violation on `device_id, session_id`) was logged at ERROR with the key values by Hibernate `SqlExceptionHelper`. That logger is now off, and `DatabaseErrorLogTest` checks the log on H2 and on PostgreSQL 16 in CI | low | Backend | 38 |
+| OR-7: fixed on branch `NEEDS_CRIS_REVIEW/server-no-field-echo`. Unknown JSON field names are no longer echoed (`Unknown field.`); known field names are still named | low | Backend | 37 |
 | OR-8: the Keychain storage of the token and the sync client are not built (F-10 is todo), so the client side of R-13 cannot be checked | low | iOS | 11 |
 | OR-9: `server/README.md` (line 118) and `api-contracts.md` (line 370) repeat the old wording of the logging and retention claims. They were not edited in this review (outside the allowed files) | low | Backend | needs issue |
 

@@ -7,7 +7,8 @@ WORKDIR /src
 # Resolve dependencies first so source edits do not invalidate this layer.
 COPY mvnw pom.xml ./
 COPY .mvn .mvn
-RUN chmod +x mvnw && ./mvnw -B -ntp -q dependency:go-offline
+# MVNW_VERBOSE: if the Maven download fails, the build log shows why.
+RUN chmod +x mvnw && MVNW_VERBOSE=true ./mvnw -B -ntp -q dependency:go-offline
 COPY src src
 RUN ./mvnw -B -ntp -q -DskipTests package \
     && java -Djarmode=tools -jar target/align-server.jar extract --layers --launcher --destination /extracted
