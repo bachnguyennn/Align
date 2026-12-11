@@ -30,6 +30,7 @@ class AuthenticationTest extends ApiTestSupport {
         return Stream.of(
                 Arguments.of(HttpMethod.GET, "/api/v1/devices/me"),
                 Arguments.of(HttpMethod.DELETE, "/api/v1/devices/me"),
+                Arguments.of(HttpMethod.POST, "/api/v1/devices/me/token"),
                 Arguments.of(HttpMethod.PUT, "/api/v1/sessions/" + id),
                 Arguments.of(HttpMethod.GET, "/api/v1/sessions/" + id),
                 Arguments.of(HttpMethod.GET, "/api/v1/sessions"),

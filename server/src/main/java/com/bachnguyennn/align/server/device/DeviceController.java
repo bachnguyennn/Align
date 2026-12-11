@@ -43,6 +43,14 @@ public class DeviceController {
         return new DeviceView(entity.getId(), entity.getCreatedAt());
     }
 
+    /** Issues a new token and invalidates the current one at once. Same body as registration. */
+    @PostMapping("/me/token")
+    public ResponseEntity<Registration> rotateToken(@AuthenticationPrincipal DevicePrincipal device) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(service.rotateToken(device.deviceId()));
+    }
+
     /** Erases all of the device's data and the registration. */
     @DeleteMapping("/me")
     public ResponseEntity<Void> erase(@AuthenticationPrincipal DevicePrincipal device) {

@@ -113,7 +113,8 @@ contract.
 
 - **Tokens**: 32 bytes from `SecureRandom`, base64url (43 chars). Only `SHA-256(token)` is stored;
   lookup is by hash and the stored hash is compared with `MessageDigest.isEqual` (constant time).
-  The token is returned once, with `Cache-Control: no-store`.
+  The token is returned once, with `Cache-Control: no-store`. `POST /api/v1/devices/me/token`
+  replaces it at once; a lost response means registering again (see the contract).
 - **Ownership**: every query is keyed by the authenticated device id; client UUIDs are scoped per
   device, so no response reveals another device's data or ids (tested in `IsolationTest`).
 - **Input**: strict JSON (unknown fields, coercions, duplicate keys and trailing data rejected),

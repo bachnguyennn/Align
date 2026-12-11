@@ -43,4 +43,9 @@ public class DeviceEntity {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
+    /** Token rotation: the previous token stops matching once this change is committed. */
+    public void replaceTokenSha256(String tokenSha256) {
+        this.tokenSha256 = tokenSha256;
+    }
 }

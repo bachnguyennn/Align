@@ -88,6 +88,7 @@ values are not acceptable. **[proposal]**
 |---|---|---|---|
 | POST | `/api/v1/devices` | none | Register an anonymous device → `{deviceId, token}` |
 | GET | `/api/v1/devices/me` | bearer | Who am I (check a stored token) **[proposal]** |
+| POST | `/api/v1/devices/me/token` | bearer | Rotate the token: new token, old one invalid at once |
 | DELETE | `/api/v1/devices/me` | bearer | Erase the device and all its data |
 | PUT | `/api/v1/sessions/{id}` | bearer | Idempotent upsert of one session (client UUID) |
 | GET | `/api/v1/sessions/{id}` | bearer | One session with its events **[proposal]** |
@@ -120,7 +121,21 @@ No body (any body is ignored). Any `Authorization` header is ignored. Over the p
 | `token` | string, 43 chars | **Returned only here, once.** The server stores only `SHA-256(token)` (hex). Losing it means losing access to the data; the client must keep it in the Keychain. |
 | `createdAt` | timestamp | |
 
-There is no token rotation in v1 **[proposal: later `POST /devices/me/token`]**.
+#### `POST /api/v1/devices/me/token`
+
+Bearer auth, no body. Issues a new token and makes the current one invalid in the same
+transaction. `200 OK`, `Cache-Control: no-store`, body as in registration (`deviceId`, `token`,
+`createdAt`). The new token is returned only here; the server keeps only its hash. The old token
+gets 401 from the next call on. Other devices are unaffected.
+
+| Status | Type | When |
+|---|---|---|
+| 401 | `unauthorized` | Missing, malformed or already-replaced token |
+| 429 | `too-many-requests` | Per-device limit (section 5) |
+
+**Lost response:** if the client never receives the body, the new token is lost too (the server
+cannot give it again) and the device has to register again. Call it once per rotation and store
+the returned token before doing anything else.
 
 #### `GET /api/v1/devices/me`
 
