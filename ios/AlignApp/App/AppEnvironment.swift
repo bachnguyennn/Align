@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import SwiftUI
 import AlignCore
 import Sensors
 
@@ -73,6 +74,13 @@ final class AppEnvironment {
         let environment = AppEnvironment(inMemory: true, defaults: defaults)
         environment.settings.app.demoModeEnabled = true
         return environment
+    }
+
+    /// UI tests add `-uiTestingDark` to get dark screenshots. The simulator's own appearance
+    /// switch did not reach the app, locally or in CI. Nil (follow the system) otherwise.
+    static func uiTestingColorScheme(arguments: [String] = CommandLine.arguments) -> ColorScheme? {
+        guard arguments.contains("-uiTesting") else { return nil }
+        return arguments.contains("-uiTestingDark") ? .dark : .light
     }
 
     /// In-memory environment with the mock sensor, for SwiftUI previews.

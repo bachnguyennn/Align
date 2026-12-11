@@ -15,6 +15,7 @@ struct AlignApp: App {
         WindowGroup {
             RootView()
                 .appEnvironment(environment)
+                .preferredColorScheme(AppEnvironment.uiTestingColorScheme())
         }
         .onChange(of: scenePhase) { _, newPhase in
             // Foreground-only MVP (D-010): leaving .active pauses monitoring; going to the

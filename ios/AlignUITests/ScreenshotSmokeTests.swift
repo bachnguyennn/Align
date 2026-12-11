@@ -10,22 +10,17 @@ final class ScreenshotSmokeTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    override func tearDown() {
-        XCUIDevice.shared.appearance = .light
-    }
-
     func testWalkLight() {
-        walk(appearance: .light, prefix: "light")
+        walk(dark: false, prefix: "light")
     }
 
     func testWalkDark() {
-        walk(appearance: .dark, prefix: "dark")
+        walk(dark: true, prefix: "dark")
     }
 
-    private func walk(appearance: XCUIDevice.Appearance, prefix: String) {
-        XCUIDevice.shared.appearance = appearance
+    private func walk(dark: Bool, prefix: String) {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting"]
+        app.launchArguments = dark ? ["-uiTesting", "-uiTestingDark"] : ["-uiTesting"]
         app.launch()
 
         // Onboarding: welcome, privacy, permissions, then into the tabs.
