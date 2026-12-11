@@ -7,3 +7,9 @@ spring:
     url: ${ALIGN_TEST_DATABASE_URL:jdbc:h2:mem:align;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1}
     username: ${ALIGN_TEST_DATABASE_USERNAME:sa}
     password: ${ALIGN_TEST_DATABASE_PASSWORD:}
+
+# Generous limits so the shared suite never hits them; RateLimitTest sets tight ones itself.
+align:
+  rate-limit:
+    registrations-per-window: 10000
+    requests-per-window: 100000
