@@ -12,6 +12,9 @@ struct DashboardView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: Theme.Spacing.m) {
+                    if controller.isSampleStalled {
+                        StallBanner()
+                    }
                     sensorCard
                     if controller.baseline == nil {
                         calibrationPrompt
@@ -109,7 +112,7 @@ struct DashboardView: View {
 
     private var sessionCard: some View {
         Card {
-            CardTitle("Monitoring")
+            CardTitle(controller.isSampleStalled && controller.sessionState == .running ? "On hold" : "Monitoring")
             sessionSummary
             sessionButtons
                 .padding(.top, Theme.Spacing.xs)
@@ -131,8 +134,8 @@ struct DashboardView: View {
         case .running, .paused:
             HStack(alignment: .firstTextBaseline) {
                 StatusLabel(
-                    title: controller.sessionState == .running ? "Monitoring" : "Paused",
-                    systemImage: controller.sessionState == .running ? "dot.radiowaves.left.and.right" : "pause.circle",
+                    title: controller.sessionState == .running ? (controller.isSampleStalled ? "On hold" : "Monitoring") : "Paused",
+                    systemImage: controller.sessionState == .running && !controller.isSampleStalled ? "dot.radiowaves.left.and.right" : "pause.circle",
                     tint: Theme.accent
                 )
                 .font(.headline)
