@@ -243,7 +243,16 @@ jobs:
         working-directory: server
         run: |
           mkdir -p "$GITHUB_WORKSPACE/ci-logs"
-          docker compose up --build -d 2>&1 | tee "$GITHUB_WORKSPACE/ci-logs/server-image-compose-up.log"
+          # The image build downloads Maven from Maven Central, which sometimes fails on the runner.
+          # One more try after a pause; a second failure fails the job.
+          for attempt in 1 2; do
+            if docker compose up --build -d 2>&1 | tee -a "$GITHUB_WORKSPACE/ci-logs/server-image-compose-up.log"; then
+              exit 0
+            fi
+            echo "::warning title=Image build failed::Attempt $attempt of 2 failed."
+            sleep 20
+          done
+          exit 1
 
       - name: Wait for health (UP within 60 s)
         run: |
