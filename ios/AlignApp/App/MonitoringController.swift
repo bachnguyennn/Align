@@ -500,6 +500,14 @@ final class MonitoringController {
         lastFinishedSession = nil
     }
 
+    /// Deletes one finished session. The running session cannot be deleted (stop it first).
+    func deleteSession(_ session: MonitoringSession) {
+        guard session.endedAt != nil else { return }
+        store.deleteSession(session)
+        // ponytail: clears the Home "last session" line even when an older session was deleted; match by id if that matters.
+        lastFinishedSession = nil
+    }
+
     // MARK: App lifecycle
 
     /// The app left `.active`. MVP is foreground-only (D-010): a running session is paused (the
