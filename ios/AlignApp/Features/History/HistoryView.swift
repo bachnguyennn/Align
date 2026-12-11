@@ -6,7 +6,10 @@ import AlignCore
 /// Session history and 7-day analytics (F-08). Everything is computed on device.
 @MainActor
 struct HistoryView: View {
+    @Environment(MonitoringController.self) private var controller
     @Query(sort: \MonitoringSession.startedAt, order: .reverse) private var sessions: [MonitoringSession]
+    @State private var pendingDelete: MonitoringSession?
+    @State private var isConfirmingDelete = false
 
     var body: some View {
         NavigationStack {
@@ -31,6 +34,17 @@ struct HistoryView: View {
                             } label: {
                                 SessionRow(session: session)
                             }
+                            .swipeActions {
+                                // The running session has no end yet, so it cannot be deleted.
+                                if session.endedAt != nil {
+                                    Button(role: .destructive) {
+                                        pendingDelete = session
+                                        isConfirmingDelete = true
+                                    } label: {
+                                        Label("Delete", systemImage: "trash")
+                                    }
+                                }
+                            }
                         }
                     } header: {
                         Text("Sessions")
@@ -38,6 +52,17 @@ struct HistoryView: View {
                 }
             }
             .navigationTitle("History")
+            .confirmationDialog(
+                "Delete this session?",
+                isPresented: $isConfirmingDelete,
+                presenting: pendingDelete
+            ) { session in
+                Button("Delete session", role: .destructive) {
+                    controller.deleteSession(session)
+                }
+            } message: { _ in
+                Text("Its sustained-tilt records are deleted too. This cannot be undone.")
+            }
         }
     }
 
