@@ -114,11 +114,10 @@ struct PrivacyDataView: View {
     }
 
     private var manageDataFooter: String {
-        var text = "Each action is separate: deleting history keeps your calibration and settings."
         if controller.sessionState != .idle {
-            text += " Deleting history or resetting calibration stops the current session first."
+            return String(localized: "Each action is separate: deleting history keeps your calibration and settings. Deleting history or resetting calibration stops the current session first.")
         }
-        return text
+        return String(localized: "Each action is separate: deleting history keeps your calibration and settings.")
     }
 
     private func privacyRow(systemImage: String, title: String, text: String) -> some View {

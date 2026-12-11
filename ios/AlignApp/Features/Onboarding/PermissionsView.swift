@@ -114,10 +114,10 @@ struct PermissionsView: View {
 
     private var notificationText: String {
         switch notifier.permission {
-        case .unknown: return "Checking…"
-        case .notDetermined: return "Not requested yet"
-        case .denied: return "Off"
-        case .authorized: return "Allowed"
+        case .unknown: return String(localized: "Checking…")
+        case .notDetermined: return String(localized: "Not requested yet")
+        case .denied: return String(localized: "Off")
+        case .authorized: return String(localized: "Allowed")
         }
     }
 
