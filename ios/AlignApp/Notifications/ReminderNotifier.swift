@@ -13,17 +13,17 @@ enum NotificationPermission: Equatable {
 
 /// Calm, non-medical reminder copy.
 enum ReminderCopy {
-    static let title = "Posture reset"
+    static let title = String(localized: "Posture reset")
     static let notificationIdentifier = "com.bachnguyennn.align.posture-reminder"
 
     static func body(for direction: TiltDirection) -> String {
         switch direction {
         case .forward:
-            return "Time for a posture reset — lift your head and relax your shoulders."
+            return String(localized: "Time for a posture reset — lift your head and relax your shoulders.")
         case .backward:
-            return "Time for a posture reset — bring your head back to level and relax your shoulders."
+            return String(localized: "Time for a posture reset — bring your head back to level and relax your shoulders.")
         case .left, .right:
-            return "Time for a posture reset — bring your head back to center and relax your shoulders."
+            return String(localized: "Time for a posture reset — bring your head back to center and relax your shoulders.")
         }
     }
 }

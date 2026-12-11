@@ -82,12 +82,12 @@ struct SettingsView: View {
     }
 
     private var reminderSummary: String {
-        guard settings.app.remindersEnabled else { return "Off" }
+        guard settings.app.remindersEnabled else { return String(localized: "Off") }
         return settings.preset.title
     }
 
     private var calibrationSummary: String {
-        guard let baseline = controller.baseline else { return "Not set" }
+        guard let baseline = controller.baseline else { return String(localized: "Not set") }
         return baseline.capturedAt.formatted(date: .abbreviated, time: .omitted)
     }
 
@@ -130,7 +130,7 @@ struct ReminderSettingsView: View {
                     LabeledContent("Sideways tilt", value: "\(Int(settings.configuration.lateralThresholdDegrees))°")
                 }
                 Stepper(value: $settings.configuration.sustainedDuration, in: 10...120, step: 5) {
-                    LabeledContent("Hold time", value: "\(Int(settings.configuration.sustainedDuration)) s")
+                    LabeledContent("Hold time", value: String(localized: "\(Int(settings.configuration.sustainedDuration)) s"))
                 }
             } header: {
                 Text("Fine-tune")
@@ -140,7 +140,7 @@ struct ReminderSettingsView: View {
 
             Section {
                 Stepper(value: $settings.reminderCooldownMinutes, in: 2...30) {
-                    LabeledContent("At most every", value: "\(settings.reminderCooldownMinutes) min")
+                    LabeledContent("At most every", value: String(localized: "\(settings.reminderCooldownMinutes) min"))
                 }
             } header: {
                 Text("Spacing")

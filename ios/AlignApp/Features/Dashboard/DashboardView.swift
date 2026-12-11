@@ -102,12 +102,12 @@ struct DashboardView: View {
 
     private var placeholderText: String {
         if controller.baseline == nil {
-            return "Calibrate to see your head tilt."
+            return String(localized: "Calibrate to see your head tilt.")
         }
         if !controller.connectionState.isConnected {
-            return "Connect your AirPods to see your head tilt."
+            return String(localized: "Connect your AirPods to see your head tilt.")
         }
-        return "Waiting for motion data…"
+        return String(localized: "Waiting for motion data…")
     }
 
     private var sessionCard: some View {
@@ -134,7 +134,7 @@ struct DashboardView: View {
         case .running, .paused:
             HStack(alignment: .firstTextBaseline) {
                 StatusLabel(
-                    title: controller.sessionState == .running ? (controller.isSampleStalled ? "On hold" : "Monitoring") : "Paused",
+                    title: controller.sessionState == .running ? (controller.isSampleStalled ? String(localized: "On hold") : String(localized: "Monitoring")) : String(localized: "Paused"),
                     systemImage: controller.sessionState == .running && !controller.isSampleStalled ? "dot.radiowaves.left.and.right" : "pause.circle",
                     tint: Theme.accent
                 )
@@ -159,7 +159,7 @@ struct DashboardView: View {
         }
     }
 
-    private func metric(title: String, value: String, spoken: String) -> some View {
+    private func metric(title: LocalizedStringKey, value: String, spoken: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value)
                 .font(.title3.weight(.semibold))
@@ -227,12 +227,12 @@ struct DashboardView: View {
             CardTitle("Reminders")
             if settings.app.remindersEnabled {
                 StatusLabel(
-                    title: "On · at most every \(settings.reminderCooldownMinutes) min",
+                    title: String(localized: "On · at most every \(settings.reminderCooldownMinutes) min"),
                     systemImage: "bell",
                     tint: Theme.accent
                 )
                 if let last = controller.lastReminderAt {
-                    (Text("Last reminder ") + Text(last, style: .relative) + Text(" ago"))
+                    Text("Last reminder \(last, style: .relative) ago")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -242,7 +242,7 @@ struct DashboardView: View {
                         .foregroundStyle(.secondary)
                 }
             } else {
-                StatusLabel(title: "Off", systemImage: "bell.slash")
+                StatusLabel(title: String(localized: "Off"), systemImage: "bell.slash")
             }
         }
         .accessibilityElement(children: .combine)

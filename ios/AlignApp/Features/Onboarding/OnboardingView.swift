@@ -67,7 +67,7 @@ private struct WelcomeStep: View {
                 Text("Align uses the motion sensors in your AirPods to notice when your head stays tilted forward or to the side for a while, then gives you a gentle nudge to reset.")
                     .font(.body)
                 VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-                    OnboardingPoint(systemImage: "scope", title: "Calibrate once", text: "\(CalibrationView.holdInstruction(settings.configuration).dropLast()) so Align learns your neutral position.")
+                    OnboardingPoint(systemImage: "scope", title: "Calibrate once", text: CalibrationView.calibrateOnceText(settings.configuration))
                     OnboardingPoint(systemImage: "bell", title: "Calm reminders", text: "Short glances down are ignored. You're only reminded after a tilt lasts a while.")
                     OnboardingPoint(systemImage: "chart.bar", title: "See your sessions", text: "Review time in range and reminders over the past week.")
                     OnboardingPoint(systemImage: "iphone", title: "While the app is open", text: "Align monitors while it's open on screen. Leaving the app pauses monitoring.")
@@ -112,8 +112,8 @@ private struct PrivacyStep: View {
 
 private struct OnboardingPoint: View {
     let systemImage: String
-    let title: String
-    let text: String
+    let title: LocalizedStringKey
+    let text: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Spacing.m) {

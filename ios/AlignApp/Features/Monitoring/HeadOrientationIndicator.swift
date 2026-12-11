@@ -102,10 +102,10 @@ struct HeadOrientationIndicator: View {
 
     private var accessibilityValue: String {
         guard let forward = forwardDegrees, let lateral = lateralDegrees else {
-            return "No tilt data"
+            return String(localized: "No tilt data")
         }
-        let range = isOutsideRange ? "Outside your range" : "Within your range"
-        return "\(Format.spokenTilt(forward: forward, lateral: lateral)). \(range)."
+        let range = isOutsideRange ? String(localized: "Outside your range") : String(localized: "Within your range")
+        return String(localized: "\(Format.spokenTilt(forward: forward, lateral: lateral)). \(range).")
     }
 }
 

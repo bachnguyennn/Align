@@ -44,10 +44,10 @@ enum SensitivityPreset: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .gentle: return "Gentle"
-        case .balanced: return "Balanced"
-        case .strict: return "Strict"
-        case .custom: return "Custom"
+        case .gentle: return String(localized: "Gentle")
+        case .balanced: return String(localized: "Balanced")
+        case .strict: return String(localized: "Strict")
+        case .custom: return String(localized: "Custom")
         }
     }
 
@@ -71,9 +71,9 @@ enum SensitivityPreset: String, CaseIterable, Identifiable {
 
     var summary: String {
         guard let threshold = thresholdDegrees, let duration = sustainedDuration else {
-            return "Your own angles and hold time."
+            return String(localized: "Your own angles and hold time.")
         }
-        return "Past \(Int(threshold))° for \(Int(duration)) seconds"
+        return String(localized: "Past \(Int(threshold))° for \(Int(duration)) seconds")
     }
 
     /// Returns `configuration` with this preset's thresholds and hold time. Other fields

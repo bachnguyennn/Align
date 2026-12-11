@@ -72,9 +72,9 @@ struct StatusLabel: View {
 
 /// Small uppercase-free section caption used inside cards.
 struct CardTitle: View {
-    let text: String
+    let text: LocalizedStringKey
 
-    init(_ text: String) {
+    init(_ text: LocalizedStringKey) {
         self.text = text
     }
 

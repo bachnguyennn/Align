@@ -93,7 +93,7 @@ struct LiveMonitoringView: View {
     }
 
     private var readoutAccessibilityValue: String {
-        guard let tilt = controller.latestTilt else { return "No tilt data" }
+        guard let tilt = controller.latestTilt else { return String(localized: "No tilt data") }
         return Format.spokenTilt(forward: tilt.forwardDegrees, lateral: tilt.lateralDegrees)
     }
 

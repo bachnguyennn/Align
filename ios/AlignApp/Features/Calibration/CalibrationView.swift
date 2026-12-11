@@ -22,9 +22,22 @@ struct CalibrationView: View {
 
     /// "After a 3-second countdown, hold still for about 10 seconds." (no countdown: just the hold).
     static func holdInstruction(_ configuration: PostureConfiguration) -> String {
-        let hold = "hold still for about \(Int(configuration.calibrationDuration.rounded())) seconds."
+        let seconds = Int(configuration.calibrationDuration.rounded())
         let countdown = Int(configuration.calibrationCountdown.rounded(.up))
-        return countdown > 0 ? "After a \(countdown)-second countdown, \(hold)" : "H" + hold.dropFirst()
+        if countdown > 0 {
+            return String(localized: "After a \(countdown)-second countdown, hold still for about \(seconds) seconds.")
+        }
+        return String(localized: "Hold still for about \(seconds) seconds.")
+    }
+
+    /// Onboarding card text: the hold instruction with its purpose attached.
+    static func calibrateOnceText(_ configuration: PostureConfiguration) -> LocalizedStringKey {
+        let seconds = Int(configuration.calibrationDuration.rounded())
+        let countdown = Int(configuration.calibrationCountdown.rounded(.up))
+        if countdown > 0 {
+            return "After a \(countdown)-second countdown, hold still for about \(seconds) seconds so Align learns your neutral position."
+        }
+        return "Hold still for about \(seconds) seconds so Align learns your neutral position."
     }
 
     var body: some View {
@@ -386,13 +399,13 @@ struct CalibrationView: View {
         let message: String
         switch phase {
         case .succeeded:
-            message = "Neutral position saved. Next, one slow nod."
+            message = String(localized: "Neutral position saved. Next, one slow nod.")
         case .failed(let reason):
-            message = "Calibration didn't finish. \(reason.message)"
+            message = String(localized: "Calibration didn't finish. \(reason.message)")
         case .countingDown(let secondsLeft) where secondsLeft >= Int(settings.configuration.calibrationCountdown.rounded(.up)):
-            message = "Get ready. Look straight ahead. Recording starts in \(secondsLeft) seconds."
+            message = String(localized: "Get ready. Look straight ahead. Recording starts in \(secondsLeft) seconds.")
         case .inProgress(let progress) where progress == 0:
-            message = "Recording started. Hold still."
+            message = String(localized: "Recording started. Hold still.")
         default:
             return
         }
@@ -403,13 +416,13 @@ struct CalibrationView: View {
         let message: String
         switch phase {
         case .inProgress(let progress) where progress == 0:
-            message = "Nod now. Chin down slowly, then back up."
+            message = String(localized: "Nod now. Chin down slowly, then back up.")
         case .succeeded:
-            message = "Nod recognized. Your axes are saved."
+            message = String(localized: "Nod recognized. Your axes are saved.")
         case .failed(let reason):
-            message = "\(reason.title). \(reason.message)"
+            message = String(localized: "\(reason.title). \(reason.message)")
         case .skipped:
-            message = "Nod skipped. Using the default axes."
+            message = String(localized: "Nod skipped. Using the default axes.")
         default:
             return
         }
@@ -460,7 +473,7 @@ struct CountdownDial: View {
         .frame(width: 160, height: 160)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Get ready")
-        .accessibilityValue("Recording starts in \(secondsLeft) \(secondsLeft == 1 ? "second" : "seconds")")
+        .accessibilityValue(String(localized: "Recording starts in \(secondsLeft) seconds"))
         .accessibilityAddTraits(.updatesFrequently)
     }
 }

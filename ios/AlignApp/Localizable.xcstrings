@@ -1,0 +1,1180 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@ back": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@ forward": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@ in range": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@ left": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@ monitored": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@ right": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@ · %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@ · peak %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@, %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@. %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "%@. %@.": {
+      "extractionState": "extracted_with_value"
+    },
+    "%lld": {
+      "extractionState": "extracted_with_value"
+    },
+    "%lld degrees": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degree"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degrees"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld degrees back": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degree back"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degrees back"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld degrees forward": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degree forward"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degrees forward"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld degrees to the left": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degree to the left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degrees to the left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld degrees to the right": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degree to the right"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld degrees to the right"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld h": {
+      "extractionState": "extracted_with_value"
+    },
+    "%lld h %lld min": {
+      "extractionState": "extracted_with_value"
+    },
+    "%lld hours": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld min": {
+      "extractionState": "extracted_with_value"
+    },
+    "%lld minutes": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minute"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld seconds": {
+      "extractionState": "extracted_with_value"
+    },
+    "%lld percent": {
+      "extractionState": "extracted_with_value"
+    },
+    "%lld reminders": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld reminder"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld reminders"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld s": {
+      "extractionState": "extracted_with_value"
+    },
+    "%lld seconds": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld second"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld seconds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld%%": {
+      "extractionState": "extracted_with_value"
+    },
+    "%lld.": {
+      "extractionState": "extracted_with_value"
+    },
+    "1. Sit upright, look straight ahead and tap Capture neutral gravity.\n2. Nod down (chin toward chest): Forward should become positive.\n3. Look up: Forward should become negative.\n4. Tilt your right ear toward your right shoulder: Lateral should become positive.\n5. Turn your head left and right: both should stay near zero.\nThis check always uses the default axes — forward %@, lateral %@.": {
+      "extractionState": "extracted_with_value"
+    },
+    "A wellness tool, not a medical device": {
+      "extractionState": "extracted_with_value"
+    },
+    "About": {
+      "extractionState": "extracted_with_value"
+    },
+    "After a %lld-second countdown, hold still for about %lld seconds so Align learns your neutral position.": {
+      "extractionState": "extracted_with_value"
+    },
+    "After a %lld-second countdown, hold still for about %lld seconds.": {
+      "extractionState": "extracted_with_value"
+    },
+    "AirPods": {
+      "extractionState": "extracted_with_value"
+    },
+    "AirPods & permissions": {
+      "extractionState": "extracted_with_value"
+    },
+    "AirPods connected": {
+      "extractionState": "extracted_with_value"
+    },
+    "AirPods motion": {
+      "extractionState": "extracted_with_value"
+    },
+    "Align": {
+      "extractionState": "extracted_with_value"
+    },
+    "Align encourages posture breaks. It doesn't diagnose, treat or prevent any condition. If you have pain or health concerns, talk to a health professional.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Align is a wellness tool that encourages posture breaks. It is not a medical device and does not diagnose, treat or prevent any condition.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Align monitors while it's open on screen. Leaving the app pauses monitoring.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Align reads head tilt from your AirPods' motion sensors. iOS asks for Motion & Fitness access the first time.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Align sends a gentle notification when your head stays tilted past your angles for the hold time.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Align uses the motion sensors in your AirPods to notice when your head stays tilted forward or to the side for a while, then gives you a gentle nudge to reset.": {
+      "extractionState": "extracted_with_value"
+    },
+    "All sessions and tilt records are removed from this iPhone. This can't be undone.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Allow Motion & Fitness access for Align in Settings.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Allow motion access": {
+      "extractionState": "extracted_with_value"
+    },
+    "Allow notifications": {
+      "extractionState": "extracted_with_value"
+    },
+    "Allowed": {
+      "extractionState": "extracted_with_value"
+    },
+    "Angles are measured from your calibrated neutral position. These values are a starting point, not medical guidance.": {
+      "extractionState": "extracted_with_value"
+    },
+    "At most every": {
+      "extractionState": "extracted_with_value"
+    },
+    "Authorization": {
+      "extractionState": "extracted_with_value"
+    },
+    "Axes": {
+      "extractionState": "extracted_with_value"
+    },
+    "Axis check": {
+      "extractionState": "extracted_with_value"
+    },
+    "Back": {
+      "comment": "Direction: head tilted backward.",
+      "extractionState": "extracted_with_value"
+    },
+    "Back to neutral": {
+      "extractionState": "extracted_with_value"
+    },
+    "Balanced": {
+      "extractionState": "extracted_with_value"
+    },
+    "Before you start": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibrate": {
+      "comment": "Button: start neutral position calibration.",
+      "extractionState": "extracted_with_value"
+    },
+    "Calibrate first so tilt can be measured from your own neutral position.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibrate neutral now": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibrate once": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibrate to see the monitor's tilt.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibrate to see your head tilt.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibrate your neutral position so Align knows what upright looks like for you.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibrating": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibration": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibration didn't finish. %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibration needed": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calibration progress": {
+      "extractionState": "extracted_with_value"
+    },
+    "Calm reminders": {
+      "extractionState": "extracted_with_value"
+    },
+    "Cancel": {
+      "extractionState": "extracted_with_value"
+    },
+    "Capture again": {
+      "extractionState": "extracted_with_value"
+    },
+    "Capture neutral gravity": {
+      "extractionState": "extracted_with_value"
+    },
+    "Check AirPods connection": {
+      "extractionState": "extracted_with_value"
+    },
+    "Checking…": {
+      "extractionState": "extracted_with_value"
+    },
+    "Connect your AirPods to record.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Connect your AirPods to see your head tilt.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Connection": {
+      "extractionState": "extracted_with_value"
+    },
+    "Continue": {
+      "extractionState": "extracted_with_value"
+    },
+    "Custom": {
+      "extractionState": "extracted_with_value"
+    },
+    "Custom values in use": {
+      "extractionState": "extracted_with_value"
+    },
+    "Day": {
+      "extractionState": "extracted_with_value"
+    },
+    "Default": {
+      "extractionState": "extracted_with_value"
+    },
+    "Delete": {
+      "extractionState": "extracted_with_value"
+    },
+    "Delete all history": {
+      "extractionState": "extracted_with_value"
+    },
+    "Delete all history?": {
+      "extractionState": "extracted_with_value"
+    },
+    "Delete recording": {
+      "extractionState": "extracted_with_value"
+    },
+    "Delete session": {
+      "extractionState": "extracted_with_value"
+    },
+    "Delete this session?": {
+      "extractionState": "extracted_with_value"
+    },
+    "Delete your history or reset calibration any time in Settings › Privacy & data.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Delivery": {
+      "extractionState": "extracted_with_value"
+    },
+    "Demo": {
+      "extractionState": "extracted_with_value"
+    },
+    "Demo mode": {
+      "extractionState": "extracted_with_value"
+    },
+    "Demo mode is on, so Align is using simulated head motion.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Demo sensor": {
+      "extractionState": "extracted_with_value"
+    },
+    "Denied": {
+      "extractionState": "extracted_with_value"
+    },
+    "Developer": {
+      "extractionState": "extracted_with_value"
+    },
+    "Diagnostics": {
+      "extractionState": "extracted_with_value"
+    },
+    "Do the nod": {
+      "extractionState": "extracted_with_value"
+    },
+    "Down": {
+      "extractionState": "extracted_with_value"
+    },
+    "Each action is separate: deleting history keeps your calibration and settings.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Each action is separate: deleting history keeps your calibration and settings. Deleting history or resetting calibration stops the current session first.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Ended": {
+      "extractionState": "extracted_with_value"
+    },
+    "Fine-tune": {
+      "extractionState": "extracted_with_value"
+    },
+    "For tuning Align on real data: one recording sitting upright, one slouching at a desk and one looking at a phone help most. See TESTING.md.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Forward": {
+      "extractionState": "extracted_with_value"
+    },
+    "Forward tilt": {
+      "extractionState": "extracted_with_value"
+    },
+    "Forward tilt: %lld°": {
+      "extractionState": "extracted_with_value"
+    },
+    "Gentle": {
+      "extractionState": "extracted_with_value"
+    },
+    "Get ready": {
+      "extractionState": "extracted_with_value"
+    },
+    "Get ready. Look straight ahead. Recording starts in %lld seconds.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Get ready. Look straight ahead. Recording starts in %lld second."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Get ready. Look straight ahead. Recording starts in %lld seconds."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Get started": {
+      "extractionState": "extracted_with_value"
+    },
+    "Haptics": {
+      "extractionState": "extracted_with_value"
+    },
+    "Haptics play when Align is open. Notification sound also follows your iPhone's Focus and silent settings.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Head level with your neutral position": {
+      "extractionState": "extracted_with_value"
+    },
+    "Head orientation": {
+      "extractionState": "extracted_with_value"
+    },
+    "Head position": {
+      "extractionState": "extracted_with_value"
+    },
+    "Head tilted %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "Head tilted %@ and %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "Headphone motion": {
+      "extractionState": "extracted_with_value"
+    },
+    "Headphone motion not available": {
+      "extractionState": "extracted_with_value"
+    },
+    "History": {
+      "extractionState": "extracted_with_value"
+    },
+    "Hold still and look straight ahead": {
+      "extractionState": "extracted_with_value"
+    },
+    "Hold still for about %lld seconds so Align learns your neutral position.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Hold still for about %lld seconds.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Hold time": {
+      "extractionState": "extracted_with_value"
+    },
+    "Home": {
+      "extractionState": "extracted_with_value"
+    },
+    "If something isn't working": {
+      "extractionState": "extracted_with_value"
+    },
+    "Illustration of a head nodding: chin down toward the chest, then back up": {
+      "extractionState": "extracted_with_value"
+    },
+    "In range": {
+      "extractionState": "extracted_with_value"
+    },
+    "Its sustained-tilt records are deleted too. This cannot be undone.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Keep notes free of names or other personal details.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Keeps the default axes": {
+      "extractionState": "extracted_with_value"
+    },
+    "L": {
+      "comment": "Compass letter: left side of the head indicator.",
+      "extractionState": "extracted_with_value"
+    },
+    "Largest gap": {
+      "extractionState": "extracted_with_value"
+    },
+    "Last 7 days": {
+      "extractionState": "extracted_with_value"
+    },
+    "Last calibrated %@.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Last reminder %@ ago": {
+      "extractionState": "extracted_with_value"
+    },
+    "Last session: %@ monitored, %@ in range.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Lateral": {
+      "extractionState": "extracted_with_value"
+    },
+    "Latest sample": {
+      "extractionState": "extracted_with_value"
+    },
+    "Learned from your nod": {
+      "extractionState": "extracted_with_value"
+    },
+    "Learned from your nod for how your AirPods sit now. A new calibration starts again from the default axes.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Learned yaw vs default": {
+      "extractionState": "extracted_with_value"
+    },
+    "Left": {
+      "extractionState": "extracted_with_value"
+    },
+    "Length": {
+      "extractionState": "extracted_with_value"
+    },
+    "Let's try that nod again": {
+      "extractionState": "extracted_with_value"
+    },
+    "Level": {
+      "comment": "Status: head is level.",
+      "extractionState": "extracted_with_value"
+    },
+    "Live sensor values for checking your AirPods and the tilt axes, and an optional motion recording you can share for tuning.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Live view": {
+      "extractionState": "extracted_with_value"
+    },
+    "Look up from your phone and straight ahead. Recording starts when the countdown ends.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Manage data": {
+      "extractionState": "extracted_with_value"
+    },
+    "Measure": {
+      "comment": "Chart segment: what to measure.",
+      "extractionState": "extracted_with_value"
+    },
+    "Minutes": {
+      "extractionState": "extracted_with_value"
+    },
+    "Minutes per day": {
+      "extractionState": "extracted_with_value"
+    },
+    "Monitored": {
+      "extractionState": "extracted_with_value"
+    },
+    "Monitoring": {
+      "extractionState": "extracted_with_value"
+    },
+    "Monitoring is on hold. Check that both AirPods are in your ears and connected to this iPhone.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Monitoring will pause while you calibrate.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Motion access": {
+      "extractionState": "extracted_with_value"
+    },
+    "Motion access is off": {
+      "extractionState": "extracted_with_value"
+    },
+    "Motion available": {
+      "extractionState": "extracted_with_value"
+    },
+    "Motion stays on your iPhone": {
+      "extractionState": "extracted_with_value"
+    },
+    "Neutral position": {
+      "extractionState": "extracted_with_value"
+    },
+    "Neutral position needed first": {
+      "extractionState": "extracted_with_value"
+    },
+    "Neutral position saved. Next, one slow nod.": {
+      "extractionState": "extracted_with_value"
+    },
+    "No finished sessions in the last 7 days yet.": {
+      "extractionState": "extracted_with_value"
+    },
+    "No sensor data": {
+      "extractionState": "extracted_with_value"
+    },
+    "No sessions yet": {
+      "extractionState": "extracted_with_value"
+    },
+    "No sustained tilts in this session.": {
+      "extractionState": "extracted_with_value"
+    },
+    "No tilt data": {
+      "extractionState": "extracted_with_value"
+    },
+    "Nod now": {
+      "extractionState": "extracted_with_value"
+    },
+    "Nod now. Chin down slowly, then back up.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Nod recognized. Your axes are saved.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Nod skipped. Using the default axes.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Nod step progress": {
+      "extractionState": "extracted_with_value"
+    },
+    "Not enough motion data arrived. Check that both AirPods are in and connected, then try again.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Not requested yet": {
+      "extractionState": "extracted_with_value"
+    },
+    "Not set": {
+      "extractionState": "extracted_with_value"
+    },
+    "Notes (optional), e.g. slouching at desk": {
+      "extractionState": "extracted_with_value"
+    },
+    "Notifications": {
+      "extractionState": "extracted_with_value"
+    },
+    "Notifications are turned off for Align in Settings, so reminders only appear while the app is open.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Off": {
+      "comment": "Status: reminders are off.",
+      "extractionState": "extracted_with_value"
+    },
+    "On hold": {
+      "extractionState": "extracted_with_value"
+    },
+    "On · at most every %lld min": {
+      "extractionState": "extracted_with_value"
+    },
+    "Only tilts that lasted past your hold time are recorded. Raw motion data is never stored.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Only you decide where it goes. The file is deleted when you leave this screen or start a new recording.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Open Settings": {
+      "extractionState": "extracted_with_value"
+    },
+    "Outside your range": {
+      "extractionState": "extracted_with_value"
+    },
+    "Past %lld° for %lld seconds": {
+      "extractionState": "extracted_with_value"
+    },
+    "Paused": {
+      "extractionState": "extracted_with_value"
+    },
+    "Paused — Align monitors while the app is open.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Posture": {
+      "extractionState": "extracted_with_value"
+    },
+    "Posture monitor (calibrated)": {
+      "extractionState": "extracted_with_value"
+    },
+    "Posture reminders": {
+      "extractionState": "extracted_with_value"
+    },
+    "Posture reset": {
+      "extractionState": "extracted_with_value"
+    },
+    "Privacy & data": {
+      "extractionState": "extracted_with_value"
+    },
+    "Private by design": {
+      "extractionState": "extracted_with_value"
+    },
+    "Put in both AirPods and make sure they're connected to this iPhone.": {
+      "extractionState": "extracted_with_value"
+    },
+    "R": {
+      "comment": "Compass letter: right side of the head indicator.",
+      "extractionState": "extracted_with_value"
+    },
+    "Raw head-motion data is processed on device and never saved or uploaded. Align keeps only session summaries, like time in range and reminder counts.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Recalibrate any time your setup changes, for example a new chair or desk, or after putting your AirPods back in.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Record motion": {
+      "extractionState": "extracted_with_value"
+    },
+    "Recording": {
+      "extractionState": "extracted_with_value"
+    },
+    "Recording length": {
+      "extractionState": "extracted_with_value"
+    },
+    "Recording started. Hold still.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Recording starts in %lld seconds": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Recording starts in %lld second"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Recording starts in %lld seconds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Recording… %lld of %lld s": {
+      "extractionState": "extracted_with_value"
+    },
+    "Redo nod": {
+      "extractionState": "extracted_with_value"
+    },
+    "Redo the nod": {
+      "extractionState": "extracted_with_value"
+    },
+    "Reminder sensitivity, spacing, sound, haptics and demo mode go back to their defaults. Your history and calibration are kept.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Reminder sent": {
+      "extractionState": "extracted_with_value"
+    },
+    "Reminders": {
+      "extractionState": "extracted_with_value"
+    },
+    "Reminders are quiet local notifications from this iPhone. Align monitors only while the app is open.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Reminders per day": {
+      "extractionState": "extracted_with_value"
+    },
+    "Requires iOS 17 or later on iPhone. If your headphones connect but Align shows no motion, they may not share head-tracking data with apps.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Reset calibration": {
+      "extractionState": "extracted_with_value"
+    },
+    "Reset calibration?": {
+      "extractionState": "extracted_with_value"
+    },
+    "Reset settings": {
+      "extractionState": "extracted_with_value"
+    },
+    "Reset settings?": {
+      "extractionState": "extracted_with_value"
+    },
+    "Restricted": {
+      "extractionState": "extracted_with_value"
+    },
+    "Review time in range and reminders over the past week.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Right": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sample rate": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sample watchdog": {
+      "extractionState": "extracted_with_value"
+    },
+    "Samples": {
+      "extractionState": "extracted_with_value"
+    },
+    "Scenario": {
+      "extractionState": "extracted_with_value"
+    },
+    "See your sessions": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sensitivity": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sensor": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sensor error": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sensor off": {
+      "extractionState": "extracted_with_value"
+    },
+    "Session": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sessions": {
+      "extractionState": "extracted_with_value"
+    },
+    "Settings": {
+      "extractionState": "extracted_with_value"
+    },
+    "Share recording": {
+      "extractionState": "extracted_with_value"
+    },
+    "Short glances down are ignored. You're only reminded after a tilt lasts a while.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sideways tilt": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sideways tilt: %lld°": {
+      "extractionState": "extracted_with_value"
+    },
+    "Skip": {
+      "extractionState": "extracted_with_value"
+    },
+    "Skipping keeps the default axes. You can add the nod later in Settings → Neutral position.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sound": {
+      "extractionState": "extracted_with_value"
+    },
+    "Source": {
+      "extractionState": "extracted_with_value"
+    },
+    "Spacing": {
+      "extractionState": "extracted_with_value"
+    },
+    "Stalls since launch": {
+      "extractionState": "extracted_with_value"
+    },
+    "Start a session while you sit and work. Align watches for sustained tilts and nudges you. Monitoring runs while Align is open on screen.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Start monitoring from Home. Your sessions and trends will appear here.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Start recording": {
+      "extractionState": "extracted_with_value"
+    },
+    "Start using Align": {
+      "extractionState": "extracted_with_value"
+    },
+    "Started": {
+      "extractionState": "extracted_with_value"
+    },
+    "State": {
+      "extractionState": "extracted_with_value"
+    },
+    "Status": {
+      "extractionState": "extracted_with_value"
+    },
+    "Step 1 of 2": {
+      "extractionState": "extracted_with_value"
+    },
+    "Step 2 of 2: one slow nod": {
+      "extractionState": "extracted_with_value"
+    },
+    "Stop recording": {
+      "extractionState": "extracted_with_value"
+    },
+    "Stored on this iPhone and kept until you delete it. Like other app data, it is included in your iPhone backups. Deleting the app removes everything.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Streaming earbud": {
+      "extractionState": "extracted_with_value"
+    },
+    "Strict": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sustained tilt": {
+      "extractionState": "extracted_with_value"
+    },
+    "Sustained tilts": {
+      "extractionState": "extracted_with_value"
+    },
+    "That looked like a sideways tilt or turn — nod straight down and up.": {
+      "extractionState": "extracted_with_value"
+    },
+    "The AirPods connection was interrupted during the nod. Check that both AirPods are in and connected, then try again.": {
+      "extractionState": "extracted_with_value"
+    },
+    "The AirPods connection was interrupted. Reconnect them and try again.": {
+      "extractionState": "extracted_with_value"
+    },
+    "The dashed outline shows your reminder angles. Short glances past it are fine; Align only reminds you when a tilt lasts %lld seconds.": {
+      "extractionState": "extracted_with_value"
+    },
+    "The nod didn't finish": {
+      "extractionState": "extracted_with_value"
+    },
+    "The nod is measured from your neutral position. Calibrate your neutral position first, then do the nod.": {
+      "extractionState": "extracted_with_value"
+    },
+    "The simulator always uses simulated head motion.": {
+      "extractionState": "extracted_with_value"
+    },
+    "This iPhone or iOS version can't read headphone motion.": {
+      "extractionState": "extracted_with_value"
+    },
+    "This records the raw head motion from your AirPods, plus your current calibration, only to export it. The recording stays on this iPhone in a temporary file unless you share it, and it is deleted when you leave this screen. Align never uploads it.": {
+      "extractionState": "extracted_with_value"
+    },
+    "This shows Align how your AirPods sit in your ears, so forward and sideways tilts are measured along the right axes. You have about %lld seconds after you tap Start.": {
+      "extractionState": "extracted_with_value"
+    },
+    "This week: %@ monitored, %@ in a sustained tilt, %@.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Tilt": {
+      "extractionState": "extracted_with_value"
+    },
+    "Tilt axes": {
+      "extractionState": "extracted_with_value"
+    },
+    "Tilt axes in use": {
+      "extractionState": "extracted_with_value"
+    },
+    "Tilted %@ for a while": {
+      "extractionState": "extracted_with_value"
+    },
+    "Tilting %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "Time for a posture reset — bring your head back to center and relax your shoulders.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Time for a posture reset — bring your head back to level and relax your shoulders.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Time for a posture reset — lift your head and relax your shoulders.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Timestamp": {
+      "extractionState": "extracted_with_value"
+    },
+    "Total": {
+      "extractionState": "extracted_with_value"
+    },
+    "Unavailable": {
+      "extractionState": "extracted_with_value"
+    },
+    "Up": {
+      "extractionState": "extracted_with_value"
+    },
+    "Use default axes": {
+      "extractionState": "extracted_with_value"
+    },
+    "Uses simulated head motion instead of your AirPods, so you can try Align without them. Demo sessions are marked as such in History.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Using simulated head motion. Turn off Demo mode in Privacy & Data to use your AirPods.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Version": {
+      "extractionState": "extracted_with_value"
+    },
+    "Waiting for AirPods": {
+      "extractionState": "extracted_with_value"
+    },
+    "Waiting for motion data…": {
+      "extractionState": "extracted_with_value"
+    },
+    "Waiting for samples.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Waiting for your AirPods…": {
+      "extractionState": "extracted_with_value"
+    },
+    "Watching for your nod…": {
+      "extractionState": "extracted_with_value"
+    },
+    "We didn't see a nod — try a slightly bigger, slower nod.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Welcome to Align": {
+      "extractionState": "extracted_with_value"
+    },
+    "What Align stores": {
+      "extractionState": "extracted_with_value"
+    },
+    "While the app is open": {
+      "extractionState": "extracted_with_value"
+    },
+    "Within range": {
+      "extractionState": "extracted_with_value"
+    },
+    "Within your range": {
+      "extractionState": "extracted_with_value"
+    },
+    "Without a nod, Align uses default axes. A nod helps when your AirPods sit slightly turned in your ears.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Works with headphones that support head tracking, such as": {
+      "extractionState": "extracted_with_value"
+    },
+    "Yaw is the angle between the learned and the default forward axis, measured in the plane level with your neutral head position: roughly how far your AirPods sit turned in your ears. Positive means turned toward the default lateral axis. Redo the nod in Settings → Neutral position.": {
+      "extractionState": "extracted_with_value"
+    },
+    "You won't get more than one reminder per tilt, and never more often than this.": {
+      "extractionState": "extracted_with_value"
+    },
+    "You're in control": {
+      "extractionState": "extracted_with_value"
+    },
+    "Your data": {
+      "extractionState": "extracted_with_value"
+    },
+    "Your head moved a little too much. Rest comfortably, look straight ahead and try again.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Your neutral position and your nod are saved. Align now measures tilt along the axes learned from your nod.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Your neutral position is saved (calibration %lld). Align is using the default axes; you can add the nod any time in Settings → Neutral position.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Your nod is saved. Align now measures tilt along the axes learned from it.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Your own angles and hold time.": {
+      "extractionState": "extracted_with_value"
+    },
+    "Your saved neutral position is removed. You'll need to calibrate again before monitoring.": {
+      "extractionState": "extracted_with_value"
+    },
+    "back": {
+      "comment": "Direction word: tilted backward.",
+      "extractionState": "extracted_with_value"
+    },
+    "forward": {
+      "extractionState": "extracted_with_value"
+    },
+    "in progress": {
+      "extractionState": "extracted_with_value"
+    },
+    "since %@": {
+      "extractionState": "extracted_with_value"
+    },
+    "to the left": {
+      "extractionState": "extracted_with_value"
+    },
+    "to the right": {
+      "extractionState": "extracted_with_value"
+    }
+  },
+  "version": "1.0"
+}
