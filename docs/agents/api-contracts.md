@@ -74,6 +74,7 @@ these resolve to documentation).
 | `validation-failed` | 422 | Well-formed JSON that breaks a bound, enum or cross-field rule (`errors` lists them) |
 | `limit-exceeded` | 422 | A storage limit would be exceeded (events per session, settings size) |
 | `precondition-required` | 428 | `PUT /settings` without `If-Match` |
+| `too-many-requests` | 429 | Over the rate limit for the current window: `POST /devices` per client address, other requests per device. Always sends `Retry-After` (whole seconds until the window ends). Details never echo the address or token |
 | `internal-error` | 500 | Anything unexpected (no details) |
 
 Choice of 422 vs 400: 400 = the server could not read the request; 422 = it read it and the
@@ -104,7 +105,8 @@ token and 404 with one.
 
 #### `POST /api/v1/devices`
 
-No body (any body is ignored). Any `Authorization` header is ignored.
+No body (any body is ignored). Any `Authorization` header is ignored. Over the per-address limit
+(section 5): `429 too-many-requests` with `Retry-After`.
 
 `201 Created`, `Location: /api/v1/devices/me`, `Cache-Control: no-store`:
 
@@ -356,7 +358,10 @@ the same `If-Match` cannot both win. On 412 the client GETs, merges and retries.
 | Settings document | 16 KiB | 422 `limit-exceeded` |
 | Session length / durations | 7 days | 422 |
 | Event length / duration | 24 h | 422 |
-| Rate limiting | **none in v1** — see the backend report; needed before any public deployment **[proposal]** | (429 reserved) |
+| Registrations per client address | 10 per window (`ALIGN_RATE_LIMIT_REGISTRATIONS_PER_WINDOW`) on `POST /devices` | 429 `too-many-requests` + `Retry-After` |
+| Requests per device | 300 per window (`ALIGN_RATE_LIMIT_REQUESTS_PER_WINDOW`), every authenticated call | 429 `too-many-requests` + `Retry-After` |
+| Window | 60 s (`ALIGN_RATE_LIMIT_WINDOW_SECONDS`); fixed window, counted in memory per instance | |
+| Client address | the socket address; `X-Forwarded-For` only if `ALIGN_TRUST_FORWARDED_FOR=true` (own proxy only) | |
 
 ## 6. What the server stores
 

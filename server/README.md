@@ -50,6 +50,10 @@ curl -s "localhost:8080/api/v1/analytics/summary?from=2026-10-24&to=2026-10-30&t
 | `DATABASE_POOL_SIZE` | `10` | Hikari maximum pool size |
 | `PORT` | `8080` | HTTP port |
 | `ALIGN_MAX_REQUEST_BYTES` | `524288` | Largest request body (413 above it) |
+| `ALIGN_RATE_LIMIT_WINDOW_SECONDS` | `60` | Length of the rate-limit window |
+| `ALIGN_RATE_LIMIT_REGISTRATIONS_PER_WINDOW` | `10` | `POST /devices` allowed per client address per window (429 above it) |
+| `ALIGN_RATE_LIMIT_REQUESTS_PER_WINDOW` | `300` | Authenticated requests allowed per device per window (429 above it) |
+| `ALIGN_TRUST_FORWARDED_FOR` | `false` | Take the client address from `X-Forwarded-For`. Set `true` only behind your own proxy that sets this header |
 
 Any Spring property can also be overridden the usual way (`SPRING_…` variables). TLS is
 expected to end at a reverse proxy or platform load balancer; the server speaks plain HTTP.
@@ -120,6 +124,9 @@ contract.
   `org.springframework.web`, `org.hibernate.SQL` and `org.hibernate.orm.jdbc.bind` at INFO/WARN.
 - **Surface**: stateless (no cookies, sessions or CSRF), no form/basic login, no default user;
   Actuator exposes only `health` without details; the container runs as a non-root user.
-- **Not yet done** (needed before a public deployment): rate limiting (especially for
-  `POST /devices`), TLS termination and HSTS at the edge, database backups and their retention,
-  monitoring. See `docs/agents/reports/backend.md`.
+- **Rate limits**: fixed window, in memory per instance. Over the limit the answer is 429 with
+  `Retry-After`. Counters are lost on restart and are not shared between instances, so run one
+  instance or add a proxy limit. Client addresses and tokens are never logged.
+- **Not yet done** (needed before a public deployment): TLS termination and HSTS at the edge,
+  a proxy-level rate limit as a second layer, database backups and their retention, monitoring.
+  See `docs/agents/reports/backend.md`.
