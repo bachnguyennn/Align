@@ -76,6 +76,28 @@ struct WeeklyCharts: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+            if hasMinutes {
+                charts
+            } else {
+                Text("No finished sessions in the last 7 days yet.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            Text(weekSummaryText)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, Theme.Spacing.s)
+    }
+
+    /// False when no day has any monitored time, so the charts would be bare grid lines.
+    private var hasMinutes: Bool {
+        summaries.contains { $0.totalMonitoredMinutes > 0 }
+    }
+
+    private var charts: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.m) {
             Text("Minutes per day")
                 .font(.subheadline.weight(.semibold))
             Chart {
@@ -125,12 +147,7 @@ struct WeeklyCharts: View {
                 AxisMarks(values: .automatic(desiredCount: 3))
             }
             .frame(height: 120)
-
-            Text(weekSummaryText)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
         }
-        .padding(.vertical, Theme.Spacing.s)
     }
 
     private var weekSummaryText: String {
