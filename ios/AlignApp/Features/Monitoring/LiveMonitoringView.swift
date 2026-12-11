@@ -11,6 +11,9 @@ struct LiveMonitoringView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.l) {
+                if controller.isSampleStalled {
+                    StallBanner()
+                }
                 HeadOrientationIndicator(
                     forwardDegrees: controller.latestTilt?.forwardDegrees,
                     lateralDegrees: controller.latestTilt?.lateralDegrees,
