@@ -8,30 +8,46 @@ enum Format {
     static func duration(_ seconds: Double) -> String {
         let total = max(0, Int(seconds.rounded()))
         if total < 60 {
-            return "\(total) s"
+            return String(localized: "\(total) s")
         }
         let minutes = total / 60
         if minutes < 60 {
-            return "\(minutes) min"
+            return String(localized: "\(minutes) min")
         }
         let hours = minutes / 60
         let remainder = minutes % 60
-        return remainder == 0 ? "\(hours) h" : "\(hours) h \(remainder) min"
+        return remainder == 0 ? String(localized: "\(hours) h") : String(localized: "\(hours) h \(remainder) min")
     }
 
     /// Spoken form for VoiceOver: "1 hour 5 minutes".
     static func spokenDuration(_ seconds: Double) -> String {
         let total = max(0, Int(seconds.rounded()))
         if total < 60 {
-            return plural(total, "second")
+            return String(localized: "\(total) seconds")
         }
         let minutes = total / 60
         if minutes < 60 {
-            return plural(minutes, "minute")
+            return String(localized: "\(minutes) minutes")
         }
         let hours = minutes / 60
         let remainder = minutes % 60
-        return remainder == 0 ? plural(hours, "hour") : "\(plural(hours, "hour")) \(plural(remainder, "minute"))"
+        if remainder == 0 {
+            return String(localized: "\(hours) hours")
+        }
+        // Two plural phrases side by side. Translators may need one sentence form later.
+        let hoursPhrase = String(localized: "\(hours) hours")
+        let minutesPhrase = String(localized: "\(remainder) minutes")
+        return String(localized: "\(hoursPhrase) \(minutesPhrase)")
+    }
+
+    /// "1 reminder", "2 reminders".
+    static func reminders(_ count: Int) -> String {
+        String(localized: "\(count) reminders")
+    }
+
+    /// "1 minute", "2 minutes" for VoiceOver values.
+    static func minutes(_ count: Int) -> String {
+        String(localized: "\(count) minutes")
     }
 
     /// Whole degrees with sign dropped: "18°".
@@ -53,33 +69,36 @@ enum Format {
     static func tiltSummary(forward: Double, lateral: Double) -> String {
         var parts: [String] = []
         if abs(forward) >= 1 {
-            parts.append("\(degrees(forward)) \(forward > 0 ? "forward" : "back")")
+            let text = degrees(forward)
+            parts.append(forward > 0 ? String(localized: "\(text) forward") : String(localized: "\(text) back"))
         }
         if abs(lateral) >= 1 {
-            parts.append("\(degrees(lateral)) \(lateral > 0 ? "right" : "left")")
+            let text = degrees(lateral)
+            parts.append(lateral > 0 ? String(localized: "\(text) right") : String(localized: "\(text) left"))
         }
-        return parts.isEmpty ? "Level" : parts.joined(separator: " · ")
+        return parts.isEmpty ? String(localized: "Level") : parts.joined(separator: " · ")
     }
 
     /// VoiceOver tilt description, e.g. "Head tilted 18 degrees forward and 2 degrees to the right".
     static func spokenTilt(forward: Double, lateral: Double) -> String {
-        var parts: [String] = []
         let f = Int(abs(forward).rounded())
         let l = Int(abs(lateral).rounded())
-        if f >= 1 {
-            parts.append("\(plural(f, "degree")) \(forward > 0 ? "forward" : "back")")
+        let vertical: String? = f >= 1
+            ? (forward > 0 ? String(localized: "\(f) degrees forward") : String(localized: "\(f) degrees back"))
+            : nil
+        let side: String? = l >= 1
+            ? (lateral > 0 ? String(localized: "\(l) degrees to the right") : String(localized: "\(l) degrees to the left"))
+            : nil
+        switch (vertical, side) {
+        case let (v?, s?):
+            return String(localized: "Head tilted \(v) and \(s)")
+        case let (v?, nil):
+            return String(localized: "Head tilted \(v)")
+        case let (nil, s?):
+            return String(localized: "Head tilted \(s)")
+        case (nil, nil):
+            return String(localized: "Head level with your neutral position")
         }
-        if l >= 1 {
-            parts.append("\(plural(l, "degree")) to the \(lateral > 0 ? "right" : "left")")
-        }
-        if parts.isEmpty {
-            return "Head level with your neutral position"
-        }
-        return "Head tilted " + parts.joined(separator: " and ")
-    }
-
-    private static func plural(_ count: Int, _ unit: String) -> String {
-        count == 1 ? "1 \(unit)" : "\(count) \(unit)s"
     }
 }
 
@@ -87,19 +106,19 @@ extension TiltDirection {
     /// "forward", "back", "to the left", "to the right".
     var phrase: String {
         switch self {
-        case .forward: return "forward"
-        case .backward: return "back"
-        case .left: return "to the left"
-        case .right: return "to the right"
+        case .forward: return String(localized: "forward")
+        case .backward: return String(localized: "back")
+        case .left: return String(localized: "to the left")
+        case .right: return String(localized: "to the right")
         }
     }
 
     var title: String {
         switch self {
-        case .forward: return "Forward"
-        case .backward: return "Back"
-        case .left: return "Left"
-        case .right: return "Right"
+        case .forward: return String(localized: "Forward")
+        case .backward: return String(localized: "Back")
+        case .left: return String(localized: "Left")
+        case .right: return String(localized: "Right")
         }
     }
 }
@@ -108,17 +127,17 @@ extension PostureState {
     var title: String {
         switch self {
         case .unavailable:
-            return "No sensor data"
+            return String(localized: "No sensor data")
         case .needsCalibration:
-            return "Calibration needed"
+            return String(localized: "Calibration needed")
         case .calibrating:
-            return "Calibrating"
+            return String(localized: "Calibrating")
         case .neutral:
-            return "Within your range"
+            return String(localized: "Within your range")
         case .deviating(let direction, _):
-            return "Tilting \(direction.phrase)"
+            return String(localized: "Tilting \(direction.phrase)")
         case .sustainedTilt(let direction, _):
-            return "Tilted \(direction.phrase) for a while"
+            return String(localized: "Tilted \(direction.phrase) for a while")
         }
     }
 
@@ -144,17 +163,17 @@ extension SensorConnectionState {
     var title: String {
         switch self {
         case .idle:
-            return "Sensor off"
+            return String(localized: "Sensor off")
         case .unavailable(.motionNotSupported):
-            return "Headphone motion not available"
+            return String(localized: "Headphone motion not available")
         case .unavailable(.notAuthorized):
-            return "Motion access is off"
+            return String(localized: "Motion access is off")
         case .waitingForHeadphones:
-            return "Waiting for AirPods"
+            return String(localized: "Waiting for AirPods")
         case .connected:
-            return "AirPods connected"
+            return String(localized: "AirPods connected")
         case .failed:
-            return "Sensor error"
+            return String(localized: "Sensor error")
         }
     }
 
@@ -163,11 +182,11 @@ extension SensorConnectionState {
         case .idle:
             return nil
         case .unavailable(.motionNotSupported):
-            return "This iPhone or iOS version can't read headphone motion."
+            return String(localized: "This iPhone or iOS version can't read headphone motion.")
         case .unavailable(.notAuthorized):
-            return "Allow Motion & Fitness access for Align in Settings."
+            return String(localized: "Allow Motion & Fitness access for Align in Settings.")
         case .waitingForHeadphones:
-            return "Put in both AirPods and make sure they're connected to this iPhone."
+            return String(localized: "Put in both AirPods and make sure they're connected to this iPhone.")
         case .connected:
             return nil
         case .failed(let message):
@@ -198,10 +217,10 @@ extension SensorConnectionState {
 extension SensorAuthorization {
     var title: String {
         switch self {
-        case .notDetermined: return "Not requested yet"
-        case .restricted: return "Restricted"
-        case .denied: return "Denied"
-        case .authorized: return "Allowed"
+        case .notDetermined: return String(localized: "Not requested yet")
+        case .restricted: return String(localized: "Restricted")
+        case .denied: return String(localized: "Denied")
+        case .authorized: return String(localized: "Allowed")
         }
     }
 }
@@ -210,11 +229,11 @@ extension CalibrationFailure {
     var message: String {
         switch self {
         case .tooMuchMovement:
-            return "Your head moved a little too much. Rest comfortably, look straight ahead and try again."
+            return String(localized: "Your head moved a little too much. Rest comfortably, look straight ahead and try again.")
         case .insufficientSamples:
-            return "Not enough motion data arrived. Check that both AirPods are in and connected, then try again."
+            return String(localized: "Not enough motion data arrived. Check that both AirPods are in and connected, then try again.")
         case .sensorInterrupted:
-            return "The AirPods connection was interrupted. Reconnect them and try again."
+            return String(localized: "The AirPods connection was interrupted. Reconnect them and try again.")
         }
     }
 }
@@ -224,24 +243,24 @@ extension AxisCalibrationFailure {
     var title: String {
         switch self {
         case .noNodDetected, .inconsistentMotion:
-            return "Let's try that nod again"
+            return String(localized: "Let's try that nod again")
         case .sensorInterrupted:
-            return "The nod didn't finish"
+            return String(localized: "The nod didn't finish")
         case .needsBaseline:
-            return "Neutral position needed first"
+            return String(localized: "Neutral position needed first")
         }
     }
 
     var message: String {
         switch self {
         case .noNodDetected:
-            return "We didn't see a nod — try a slightly bigger, slower nod."
+            return String(localized: "We didn't see a nod — try a slightly bigger, slower nod.")
         case .inconsistentMotion:
-            return "That looked like a sideways tilt or turn — nod straight down and up."
+            return String(localized: "That looked like a sideways tilt or turn — nod straight down and up.")
         case .sensorInterrupted:
-            return "The AirPods connection was interrupted during the nod. Check that both AirPods are in and connected, then try again."
+            return String(localized: "The AirPods connection was interrupted during the nod. Check that both AirPods are in and connected, then try again.")
         case .needsBaseline:
-            return "The nod is measured from your neutral position. Calibrate your neutral position first, then do the nod."
+            return String(localized: "The nod is measured from your neutral position. Calibrate your neutral position first, then do the nod.")
         }
     }
 }
@@ -249,7 +268,7 @@ extension AxisCalibrationFailure {
 extension HeadAxisConvention {
     /// "Learned from your nod" or "Default" for Settings and Diagnostics.
     static func sourceTitle(learned: Bool) -> String {
-        learned ? "Learned from your nod" : "Default"
+        learned ? String(localized: "Learned from your nod") : String(localized: "Default")
     }
 }
 
