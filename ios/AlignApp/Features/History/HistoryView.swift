@@ -136,7 +136,7 @@ struct WeeklyCharts: View {
                     .foregroundStyle(by: .value("Measure", point.series))
                     .position(by: .value("Measure", point.series))
                     .accessibilityLabel(Text("\(point.day.formatted(.dateTime.weekday(.wide))), \(point.series)"))
-                    .accessibilityValue(Text("\(Int(point.minutes.rounded())) minutes"))
+                    .accessibilityValue(Text(Format.minutes(Int(point.minutes.rounded()))))
                 }
             }
             .chartForegroundStyleScale([
@@ -161,7 +161,7 @@ struct WeeklyCharts: View {
                     )
                     .foregroundStyle(Theme.accent)
                     .accessibilityLabel(Text(summary.date.formatted(.dateTime.weekday(.wide))))
-                    .accessibilityValue(Text("\(summary.reminderCount) reminders"))
+                    .accessibilityValue(Text(Format.reminders(summary.reminderCount)))
                 }
             }
             .chartXAxis {
@@ -181,7 +181,7 @@ struct WeeklyCharts: View {
         let monitored = summaries.reduce(0) { $0 + $1.totalMonitoredMinutes }
         let tilted = summaries.reduce(0) { $0 + $1.sustainedDeviationMinutes }
         let reminders = summaries.reduce(0) { $0 + $1.reminderCount }
-        return "This week: \(Format.duration(monitored * 60)) monitored, \(Format.duration(tilted * 60)) in a sustained tilt, \(reminders) reminders."
+        return String(localized: "This week: \(Format.duration(monitored * 60)) monitored, \(Format.duration(tilted * 60)) in a sustained tilt, \(Format.reminders(reminders)).")
     }
 }
 
@@ -201,13 +201,13 @@ struct SessionRow: View {
     }
 
     private var detail: String {
-        var parts = ["\(Format.duration(session.monitoredDurationSeconds)) monitored"]
+        var parts = [String(localized: "\(Format.duration(session.monitoredDurationSeconds)) monitored")]
         if session.monitoredDurationSeconds > 0 {
-            parts.append("\(Format.percent(session.withinThresholdSeconds / session.monitoredDurationSeconds)) in range")
+            parts.append(String(localized: "\(Format.percent(session.withinThresholdSeconds / session.monitoredDurationSeconds)) in range"))
         }
-        parts.append(session.reminderCount == 1 ? "1 reminder" : "\(session.reminderCount) reminders")
+        parts.append(Format.reminders(session.reminderCount))
         if session.endedAt == nil {
-            parts.append("in progress")
+            parts.append(String(localized: "in progress"))
         }
         return parts.joined(separator: " · ")
     }
@@ -258,8 +258,8 @@ struct SessionDetailView: View {
     private var sensorText: String {
         switch SensorAvailabilityStatus(rawValue: session.sensorAvailabilityStatus) {
         case .real: return "AirPods"
-        case .mock: return "Demo sensor"
-        case .unavailable: return "Unavailable"
+        case .mock: return String(localized: "Demo sensor")
+        case .unavailable: return String(localized: "Unavailable")
         case .none: return session.sensorAvailabilityStatus
         }
     }
