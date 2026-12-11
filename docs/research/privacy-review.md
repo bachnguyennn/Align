@@ -300,7 +300,7 @@ The "Data on the server" table above already covers all four tables.
 | OR-6: a PostgreSQL error (for example a unique key violation on `device_id, session_id`) may be written to a Hibernate WARN log with the key values. Not verified on PostgreSQL; no test covers it | low | Backend | needs issue |
 | OR-7: error bodies echo the names of client-sent JSON fields (`Unknown field '...'`) | low | Backend | needs issue |
 | OR-8: the Keychain storage of the token and the sync client are not built (F-10 is todo), so the client side of R-13 cannot be checked | low | iOS | 11 |
-| OR-9: `server/README.md` (line 118) and `api-contracts.md` (line 370) repeat the old wording of the logging and retention claims. They were not edited in this review (outside the allowed files) | low | Backend | needs issue |
+| OR-9: closed on branch `NEEDS_CRIS_REVIEW/docs-server-privacy-wording`. `server/README.md` (logging bullet) and `api-contracts.md` (section 3 error note) now use the wording of section 9 | low | Backend | 39 |
 
 ## 10. Diagnostic motion recording (D-017 (d), F-11)
 
