@@ -6,6 +6,8 @@ import com.bachnguyennn.align.server.auth.TokenService;
 import com.bachnguyennn.align.server.device.DeviceRepository;
 import com.bachnguyennn.align.server.web.ProblemType;
 import com.bachnguyennn.align.server.web.Problems;
+import com.bachnguyennn.align.server.web.RateLimitFilter;
+import java.time.Clock;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -13,6 +15,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 
 @Configuration(proxyBeanMethods = false)
@@ -20,7 +23,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, TokenService tokens,
-            DeviceRepository devices, Problems problems) throws Exception {
+            DeviceRepository devices, Problems problems, AlignProperties properties, Clock clock) throws Exception {
         // Stateless bearer-token API: no cookies, sessions, CSRF tokens, forms or basic auth.
         http.csrf(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
@@ -30,6 +33,8 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(new BearerTokenAuthenticationFilter(tokens, devices),
                         AnonymousAuthenticationFilter.class)
+                // After authentication (the device is known), before authorization.
+                .addFilterBefore(new RateLimitFilter(properties, clock, problems), AuthorizationFilter.class)
                 .exceptionHandling(handling -> handling
                         .authenticationEntryPoint(new ProblemAuthenticationEntryPoint(problems))
                         .accessDeniedHandler((request, response, denied) ->
