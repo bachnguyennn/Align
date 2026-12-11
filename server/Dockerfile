@@ -2,15 +2,15 @@
 # Not used by the tests; see README.md.
 
 # --- build stage -------------------------------------------------------------------------------
-FROM eclipse-temurin:21-jdk-noble AS build
+# The Maven image already holds Maven (same version as the wrapper), and docker-maven-settings.xml
+# points at a mirror: Maven Central answers 429 to image builds on shared CI runners.
+FROM maven:3.9.16-eclipse-temurin-21-noble AS build
 WORKDIR /src
 # Resolve dependencies first so source edits do not invalidate this layer.
-COPY mvnw pom.xml ./
-COPY .mvn .mvn
-# MVNW_VERBOSE: if the Maven download fails, the build log shows why.
-RUN chmod +x mvnw && MVNW_VERBOSE=true ./mvnw -B -ntp -q dependency:go-offline
+COPY pom.xml docker-maven-settings.xml ./
+RUN mvn -B -ntp -q -s docker-maven-settings.xml dependency:go-offline
 COPY src src
-RUN ./mvnw -B -ntp -q -DskipTests package \
+RUN mvn -B -ntp -q -s docker-maven-settings.xml -DskipTests package \
     && java -Djarmode=tools -jar target/align-server.jar extract --layers --launcher --destination /extracted
 
 # --- runtime stage -----------------------------------------------------------------------------
