@@ -94,3 +94,6 @@ logging:
     org.springframework.security: INFO
     org.hibernate.SQL: WARN
     org.hibernate.orm.jdbc.bind: WARN
+    # A failed statement is logged here with the driver message, which repeats the bound values
+    # (for example device and session ids on a duplicate key).
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: OFF
