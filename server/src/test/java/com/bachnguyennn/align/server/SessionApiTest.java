@@ -189,16 +189,33 @@ class SessionApiTest extends ApiTestSupport {
         body.put("sensorAvailabilityStatus", "secret-value-xyz");
         String response = putSession(device, UUID.randomUUID(), body)
                 .andExpect(problem(422, "validation-failed"))
+                .andExpect(jsonPath("$.errors[*].field").value(org.hamcrest.Matchers.hasItem("sensorAvailabilityStatus")))
                 .andReturn().getResponse().getContentAsString();
         assertThat(response).doesNotContain("secret-value-xyz");
+    }
 
+    @Test
+    void unknownFieldNameIsNotEchoed() throws Exception {
+        Device device = register();
         Map<String, Object> unknown = session();
-        unknown.put("secretFieldValue", "another-secret-abc");
-        String response2 = putSession(device, UUID.randomUUID(), unknown)
+        unknown.put("myPrivateNote", "another-secret-abc");
+        String response = putSession(device, UUID.randomUUID(), unknown)
                 .andExpect(problem(400, "malformed-request"))
-                .andExpect(jsonPath("$.detail").value("Unknown field 'secretFieldValue'."))
+                .andExpect(jsonPath("$.detail").value("Unknown field."))
                 .andReturn().getResponse().getContentAsString();
-        assertThat(response2).doesNotContain("another-secret-abc");
+        assertThat(response).doesNotContain("myPrivateNote").doesNotContain("another-secret-abc");
+    }
+
+    @Test
+    void malformedKnownFieldIsNamedButValueIsNot() throws Exception {
+        Device device = register();
+        Map<String, Object> body = session();
+        body.put("reminderCount", "secret-value-qq");
+        String response = putSession(device, UUID.randomUUID(), body)
+                .andExpect(problem(400, "malformed-request"))
+                .andExpect(jsonPath("$.detail").value("Invalid value or type for field 'reminderCount'."))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(response).doesNotContain("secret-value-qq");
     }
 
     @Test

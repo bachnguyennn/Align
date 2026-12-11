@@ -298,7 +298,7 @@ The "Data on the server" table above already covers all four tables.
 | OR-4: database backups and their retention are not defined, so erased rows may survive in backups (R-15) | low | Lead | 15 |
 | OR-5: no automatic expiry, and no log retention is defined. Logs can keep session UUIDs after erase (R-08, §8 question 2) | low | Lead | 15 |
 | OR-6: a PostgreSQL error (for example a unique key violation on `device_id, session_id`) may be written to a Hibernate WARN log with the key values. Not verified on PostgreSQL; no test covers it | low | Backend | needs issue |
-| OR-7: error bodies echo the names of client-sent JSON fields (`Unknown field '...'`) | low | Backend | needs issue |
+| OR-7: fixed on branch `NEEDS_CRIS_REVIEW/server-no-field-echo`. Unknown JSON field names are no longer echoed (`Unknown field.`); known field names are still named | low | Backend | 37 |
 | OR-8: the Keychain storage of the token and the sync client are not built (F-10 is todo), so the client side of R-13 cannot be checked | low | iOS | 11 |
 | OR-9: closed on branch `NEEDS_CRIS_REVIEW/docs-server-privacy-wording`. `server/README.md` (logging bullet) and `api-contracts.md` (section 3 error note) now use the wording of section 9 | low | Backend | 39 |
 
