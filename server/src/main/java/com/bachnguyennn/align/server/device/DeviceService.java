@@ -49,6 +49,15 @@ public class DeviceService {
         return new Registration(device.getId(), token, device.getCreatedAt());
     }
 
+    /** Issues a new token and replaces the stored hash in one transaction; the old token stops working. */
+    @Transactional
+    public Registration rotateToken(UUID deviceId) {
+        DeviceEntity device = devices.findById(deviceId).orElseThrow(() -> ApiException.notFound("No such device."));
+        String token = tokens.newToken();
+        device.replaceTokenSha256(tokens.hash(token));
+        return new Registration(device.getId(), token, device.getCreatedAt());
+    }
+
     @Transactional(readOnly = true)
     public DeviceEntity get(UUID deviceId) {
         return devices.findById(deviceId).orElseThrow(() -> ApiException.notFound("No such device."));
