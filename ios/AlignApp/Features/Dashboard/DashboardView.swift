@@ -91,7 +91,7 @@ struct DashboardView: View {
             NavigationLink {
                 LiveMonitoringView()
             } label: {
-                Label("Live view", systemImage: "scope")
+                Label("Live view", systemImage: "gauge.with.needle")
                     .frame(maxWidth: .infinity, minHeight: Theme.minimumTapTarget, alignment: .leading)
             }
         }
