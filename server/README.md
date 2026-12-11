@@ -121,7 +121,7 @@ contract.
   Bean Validation bounds plus cross-field rules, 512 KiB body limit (also enforced on streamed
   bodies), batch and per-session limits. No endpoint accepts raw motion.
 - **Logging**: no request/response bodies, headers or SQL parameters are logged. Error responses
-  never echo submitted values, but they can echo the name of an unknown or malformed JSON field.
+  never echo submitted values or unknown field names.
   Log lines can contain request paths, which hold session UUIDs. Unexpected exceptions are logged
   by class and location only. Keep `org.springframework.web`, `org.hibernate.SQL` and
   `org.hibernate.orm.jdbc.bind` at INFO/WARN.
