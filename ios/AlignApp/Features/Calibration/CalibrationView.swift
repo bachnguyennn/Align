@@ -11,6 +11,8 @@ struct CalibrationView: View {
     @Environment(SettingsStore.self) private var settings
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Width of the step-number column, so every step text starts at one left edge.
+    @ScaledMetric(relativeTo: .body) private var stepNumberWidth: CGFloat = 26
 
     /// "Redo nod" was tapped on the instructions screen: show the nod step without a new
     /// neutral calibration.
@@ -351,6 +353,7 @@ struct CalibrationView: View {
             Text("\(number).")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.accent)
+                .frame(width: stepNumberWidth, alignment: .trailing)
             Text(text)
                 .fixedSize(horizontal: false, vertical: true)
         }
