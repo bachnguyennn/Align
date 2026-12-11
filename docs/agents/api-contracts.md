@@ -51,7 +51,7 @@ Every error is `application/problem+json`:
 ```
 
 `errors` is present only for `validation-failed`; `field` is a JSON path (`events[2].startedAt`,
-empty for whole-object rules). **Details never echo submitted values.**
+empty for whole-object rules). **Error responses never echo submitted values, but they can echo the name of an unknown or malformed JSON field.**
 
 #### problem-types
 

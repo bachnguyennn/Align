@@ -120,9 +120,11 @@ contract.
 - **Input**: strict JSON (unknown fields, coercions, duplicate keys and trailing data rejected),
   Bean Validation bounds plus cross-field rules, 512 KiB body limit (also enforced on streamed
   bodies), batch and per-session limits. No endpoint accepts raw motion.
-- **Logging**: no request/response bodies, headers or SQL parameters are logged; error details
-  never echo submitted values; unexpected exceptions are logged by class and location only. Keep
-  `org.springframework.web`, `org.hibernate.SQL` and `org.hibernate.orm.jdbc.bind` at INFO/WARN.
+- **Logging**: no request/response bodies, headers or SQL parameters are logged. Error responses
+  never echo submitted values, but they can echo the name of an unknown or malformed JSON field.
+  Log lines can contain request paths, which hold session UUIDs. Unexpected exceptions are logged
+  by class and location only. Keep `org.springframework.web`, `org.hibernate.SQL` and
+  `org.hibernate.orm.jdbc.bind` at INFO/WARN.
 - **Surface**: stateless (no cookies, sessions or CSRF), no form/basic login, no default user;
   Actuator exposes only `health` without details; the container runs as a non-root user.
 - **Rate limits**: fixed window, in memory per instance. Over the limit the answer is 429 with
