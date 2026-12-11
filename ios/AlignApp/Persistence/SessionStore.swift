@@ -73,6 +73,22 @@ final class SessionStore {
         }
     }
 
+    /// Deletes one session and its events. The events are found by id because `addEvent` links
+    /// them from the event side only, so the session's `events` cascade does not reach them.
+    func deleteSession(_ session: MonitoringSession) {
+        let id = session.id
+        do {
+            let events = try context.fetch(FetchDescriptor<PostureEvent>())
+            for event in events where event.session?.id == id {
+                context.delete(event)
+            }
+        } catch {
+            Log.persistence.error("Fetching session events failed: \(error.localizedDescription, privacy: .public)")
+        }
+        context.delete(session)
+        save()
+    }
+
     /// Closes sessions left open by a crash or a force quit. Their end is estimated as start plus
     /// the monitored time that was last saved.
     func closeUnfinishedSessions() {
