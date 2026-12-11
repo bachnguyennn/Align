@@ -62,6 +62,19 @@ final class AppEnvironment {
         }
     }
 
+    /// UI tests pass `-uiTesting`: in-memory data, a throwaway defaults suite with demo mode on,
+    /// and onboarding reset, so every launch is a clean first run. Nil without the argument.
+    static func forUITesting(arguments: [String] = CommandLine.arguments) -> AppEnvironment? {
+        guard arguments.contains("-uiTesting") else { return nil }
+        let suite = "align.uitesting"
+        let defaults = UserDefaults(suiteName: suite) ?? .standard
+        defaults.removePersistentDomain(forName: suite)
+        UserDefaults.standard.removeObject(forKey: StorageKeys.hasCompletedOnboarding)
+        let environment = AppEnvironment(inMemory: true, defaults: defaults)
+        environment.settings.app.demoModeEnabled = true
+        return environment
+    }
+
     /// In-memory environment with the mock sensor, for SwiftUI previews.
     static func preview() -> AppEnvironment {
         let defaults = UserDefaults(suiteName: "align.preview") ?? .standard

@@ -8,7 +8,7 @@ struct AlignApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
-        environment = AppEnvironment()
+        environment = AppEnvironment.forUITesting() ?? AppEnvironment()
     }
 
     var body: some Scene {
