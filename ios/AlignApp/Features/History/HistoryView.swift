@@ -43,6 +43,7 @@ struct HistoryView: View {
                                     } label: {
                                         Label("Delete", systemImage: "trash")
                                     }
+                                    .tint(.red)
                                 }
                             }
                         }
@@ -55,6 +56,7 @@ struct HistoryView: View {
             .confirmationDialog(
                 "Delete this session?",
                 isPresented: $isConfirmingDelete,
+                titleVisibility: .visible,
                 presenting: pendingDelete
             ) { session in
                 Button("Delete session", role: .destructive) {
