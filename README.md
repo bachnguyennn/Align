@@ -51,6 +51,7 @@ simulated head tilt.
 |---|---|---|
 | Swift package (core, sensors, posture detection, fixture replay) | `cd ios/AlignKit && swift test` | Mac or Linux |
 | App unit tests | `cd ios && xcodegen generate && xcodebuild test -project Align.xcodeproj -scheme Align -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO` | Mac |
+| App UI smoke test (walks every main screen in light and dark demo mode, saves screenshots as the `screenshots` CI artifact) | `cd ios && xcodegen generate && xcodebuild test -project Align.xcodeproj -scheme Align -only-testing:AlignUITests -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO` | Mac |
 | Reference algorithm, fixture replay, generator and evaluation (Java) | `cd analytics/align-tools && ./mvnw verify` (JDK 21; `mvnw.cmd verify` in cmd.exe) | any |
 | Sync server (API, auth, isolation, summaries; H2 by default, PostgreSQL in CI) | `cd server && ./mvnw verify` (JDK 21, no Docker needed) | any |
 | Demo website (JavaScript port against the fixtures, simulation) | `cd site && npm install && npm test` (Node 20+) | any |
