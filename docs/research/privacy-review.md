@@ -183,8 +183,8 @@ attitude, the `NeutralBaseline`, learned axes, diagnostic motion recordings (D-0
   one transaction; the token stops working immediately (tested in `DeviceApiTest`). The app's
   "Delete all history" should call it when sync is on, or offer it separately.
 - **Logs**: the server logs no request bodies, tokens or SQL parameters (tested in
-  `NoSecretsInLogsTest`). Error responses never echo submitted values, but they can echo the name
-  of an unknown or malformed JSON field. Log lines can contain request paths, which hold session
+  `NoSecretsInLogsTest`). Error responses never echo submitted values or unknown field
+  names. Log lines can contain request paths, which hold session
   UUIDs. A reverse proxy in front of it must also not log the `Authorization` header or the query
   string (the summary endpoint takes `from`, `to` and `tz` there). See "Independent review" below.
 - **Expected label once sync ships**: *Health & Fitness → Fitness* (posture events) and *Usage
@@ -300,7 +300,7 @@ The "Data on the server" table above already covers all four tables.
 | OR-6: fixed. A database error (for example a unique key violation on `device_id, session_id`) was logged at ERROR with the key values by Hibernate `SqlExceptionHelper`. That logger is now off, and `DatabaseErrorLogTest` checks the log on H2 and on PostgreSQL 16 in CI | low | Backend | 38 |
 | OR-7: fixed on branch `NEEDS_CRIS_REVIEW/server-no-field-echo`. Unknown JSON field names are no longer echoed (`Unknown field.`); known field names are still named | low | Backend | 37 |
 | OR-8: the Keychain storage of the token and the sync client are not built (F-10 is todo), so the client side of R-13 cannot be checked | low | iOS | 11 |
-| OR-9: `server/README.md` (line 118) and `api-contracts.md` (line 370) repeat the old wording of the logging and retention claims. They were not edited in this review (outside the allowed files) | low | Backend | needs issue |
+| OR-9: closed on branch `NEEDS_CRIS_REVIEW/docs-server-privacy-wording`. `server/README.md` (logging bullet) and `api-contracts.md` (section 3 error note) now use the wording of section 9 | low | Backend | 39 |
 
 ## 10. Diagnostic motion recording (D-017 (d), F-11)
 
