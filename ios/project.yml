@@ -103,12 +103,27 @@ targets:
         product: AlignCore
         link: false
 
+  AlignUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: AlignUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bachnguyennn.alignUITests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - target: Align
+
 schemes:
   Align:
     build:
       targets:
         Align: all
         AlignAppTests: [test]
+        AlignUITests: [test]
     run:
       config: Debug
     test:
@@ -116,6 +131,7 @@ schemes:
       gatherCoverageData: true
       targets:
         - name: AlignAppTests
+        - name: AlignUITests
     profile:
       config: Release
     analyze:

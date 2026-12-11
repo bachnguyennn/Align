@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import SwiftUI
 import AlignCore
 import Sensors
 
@@ -60,6 +61,26 @@ final class AppEnvironment {
                 fatalError("Could not create a SwiftData container: \(error)")
             }
         }
+    }
+
+    /// UI tests pass `-uiTesting`: in-memory data, a throwaway defaults suite with demo mode on,
+    /// and onboarding reset, so every launch is a clean first run. Nil without the argument.
+    static func forUITesting(arguments: [String] = CommandLine.arguments) -> AppEnvironment? {
+        guard arguments.contains("-uiTesting") else { return nil }
+        let suite = "align.uitesting"
+        let defaults = UserDefaults(suiteName: suite) ?? .standard
+        defaults.removePersistentDomain(forName: suite)
+        UserDefaults.standard.removeObject(forKey: StorageKeys.hasCompletedOnboarding)
+        let environment = AppEnvironment(inMemory: true, defaults: defaults)
+        environment.settings.app.demoModeEnabled = true
+        return environment
+    }
+
+    /// UI tests add `-uiTestingDark` to get dark screenshots. The simulator's own appearance
+    /// switch did not reach the app, locally or in CI. Nil (follow the system) otherwise.
+    static func uiTestingColorScheme(arguments: [String] = CommandLine.arguments) -> ColorScheme? {
+        guard arguments.contains("-uiTesting") else { return nil }
+        return arguments.contains("-uiTestingDark") ? .dark : .light
     }
 
     /// In-memory environment with the mock sensor, for SwiftUI previews.
