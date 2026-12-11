@@ -183,8 +183,8 @@ attitude, the `NeutralBaseline`, learned axes, diagnostic motion recordings (D-0
   one transaction; the token stops working immediately (tested in `DeviceApiTest`). The app's
   "Delete all history" should call it when sync is on, or offer it separately.
 - **Logs**: the server logs no request bodies, tokens or SQL parameters (tested in
-  `NoSecretsInLogsTest`). Error responses never echo submitted values, but they can echo the name
-  of an unknown or malformed JSON field. Log lines can contain request paths, which hold session
+  `NoSecretsInLogsTest`). Error responses never echo submitted values or unknown field
+  names. Log lines can contain request paths, which hold session
   UUIDs. A reverse proxy in front of it must also not log the `Authorization` header or the query
   string (the summary endpoint takes `from`, `to` and `tz` there). See "Independent review" below.
 - **Expected label once sync ships**: *Health & Fitness → Fitness* (posture events) and *Usage
