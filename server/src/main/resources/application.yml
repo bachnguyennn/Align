@@ -77,6 +77,13 @@ align:
   # Largest accepted request body in bytes; bigger bodies get 413. The other limits are part of
   # the API contract and fixed in ApiLimits.java.
   max-request-bytes: ${ALIGN_MAX_REQUEST_BYTES:524288}
+  rate-limit:
+    # Fixed window, counted in memory per instance (RateLimitFilter).
+    window-seconds: ${ALIGN_RATE_LIMIT_WINDOW_SECONDS:60}
+    registrations-per-window: ${ALIGN_RATE_LIMIT_REGISTRATIONS_PER_WINDOW:10}
+    requests-per-window: ${ALIGN_RATE_LIMIT_REQUESTS_PER_WINDOW:300}
+  # Only true behind our own proxy: clients can send any X-Forwarded-For value otherwise.
+  trust-forwarded-for: ${ALIGN_TRUST_FORWARDED_FOR:false}
 
 logging:
   level:
