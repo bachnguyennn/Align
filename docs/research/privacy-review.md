@@ -174,17 +174,19 @@ Not accepted by any endpoint (unknown fields are rejected): raw `MotionSample`s,
 attitude, the `NeutralBaseline`, learned axes, diagnostic motion recordings (D-007, D-017 d).
 
 - **Identity**: anonymous per install. Whoever holds the token can read that device's data, so the
-  app must keep it in the Keychain; losing it makes the data unreachable (and only erasable by an
-  operator). No cross-device linking exists.
+  app must keep it in the Keychain; losing it makes the data unreachable. The code has no operator
+  tool, so such rows stay until someone removes them from the database directly. No cross-device linking exists.
 - **Retention**: until the user erases it. There is no automatic expiry in v1 (same open question
   as R-08). Database backups, when a deployment exists, must have a defined retention so erased
   data also ages out of backups.
 - **Erase**: `DELETE /api/v1/devices/me` deletes events, sessions, settings and the registration in
   one transaction; the token stops working immediately (tested in `DeviceApiTest`). The app's
   "Delete all history" should call it when sync is on, or offer it separately.
-- **Logs**: the server logs no request bodies, tokens or SQL parameters, and error responses do
-  not echo submitted values (tested in `NoSecretsInLogsTest`). A reverse proxy in front of it must
-  also not log the `Authorization` header.
+- **Logs**: the server logs no request bodies, tokens or SQL parameters (tested in
+  `NoSecretsInLogsTest`). Error responses never echo submitted values, but they can echo the name
+  of an unknown or malformed JSON field. Log lines can contain request paths, which hold session
+  UUIDs. A reverse proxy in front of it must also not log the `Authorization` header or the query
+  string (the summary endpoint takes `from`, `to` and `tz` there). See "Independent review" below.
 - **Expected label once sync ships**: *Health & Fitness → Fitness* (posture events) and *Usage
   Data → Product Interaction* (sessions, reminders), purpose *App Functionality*, **not linked to
   identity** (no account) and no tracking — to be confirmed against Apple's definitions; the token
@@ -192,9 +194,113 @@ attitude, the `NeutralBaseline`, learned axes, diagnostic motion recordings (D-0
 
 | ID | Risk | Severity | Mitigation |
 |---|---|---|---|
-| R-13 | Token leaked from device or logs gives full access to that device's history | Medium | Keychain storage (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`), TLS only, no logging; future token rotation endpoint |
+| R-13 | Token leaked from device or logs gives full access to that device's history | Medium | Keychain storage (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`), TLS at the edge (the server itself speaks plain HTTP, see OR-3), no logging of tokens; future token rotation endpoint |
 | R-14 | Unauthenticated `POST /devices` abused to fill the database | Medium (availability) | Rate limiting / App Attest before any public deployment |
 | R-15 | Erased data survives in database backups | Low | Short backup retention, documented in the privacy policy |
+
+### Independent review (2026-12-11)
+
+Reviewed by / date: Reviewed by: second reviewer (not the server author), 2026-12-11.
+
+Verified how: read through. The code was read at `origin/main` (de0b8f5) and checked against the
+text above. No tests were run and no PostgreSQL instance was started. The only migration is
+`server/src/main/resources/db/migration/V1__init.sql`.
+
+**Stored columns.** Every column of `V1__init.sql` (32 in total) is listed below.
+
+| Table | Column | Purpose | Personal data note |
+|---|---|---|---|
+| `device` | `id` | Server-generated device key | Pseudonymous. Links every row of one install |
+| `device` | `token_sha256` | SHA-256 hex of the bearer token | Not readable as the token. Lets the token holder in, so treat as a credential |
+| `device` | `created_at` | Registration time | Timestamp. With `id`, shows when the install started using sync |
+| `monitoring_session` | `pk` | Internal row key | None |
+| `monitoring_session` | `device_id` | Owner, references `device.id` | Pseudonymous link |
+| `monitoring_session` | `session_id` | Client session UUID, unique per device | Pseudonymous, scoped to the device |
+| `monitoring_session` | `started_at` | Session start (client clock, UTC) | Timing of posture monitoring. Personal with `device_id` |
+| `monitoring_session` | `ended_at` | Session end, may be null while active | Same as `started_at` |
+| `monitoring_session` | `monitored_duration_seconds` | Total monitored time | Health-adjacent usage aggregate |
+| `monitoring_session` | `within_threshold_seconds` | Time within the posture threshold | Health-adjacent posture aggregate |
+| `monitoring_session` | `sustained_deviation_seconds` | Time in sustained tilt | Health-adjacent posture aggregate |
+| `monitoring_session` | `reminder_count` | Reminders shown in the session | Behavior, low |
+| `monitoring_session` | `calibration_version` | Calibration version used | Low |
+| `monitoring_session` | `sensor_availability_status` | `real`, `mock` or `unavailable` | Low. Shows whether a real sensor was used |
+| `monitoring_session` | `created_at` | Server time of first upload | Timestamp, shows usage times |
+| `monitoring_session` | `updated_at` | Server time of last upload | Timestamp, shows usage times |
+| `posture_event` | `pk` | Internal row key | None |
+| `posture_event` | `session_pk` | Owning session row, cascades on delete | Link only |
+| `posture_event` | `device_id` | Owner, references `device.id` | Pseudonymous link |
+| `posture_event` | `event_id` | Client event UUID, unique per device | Pseudonymous, scoped to the device |
+| `posture_event` | `started_at` | Start of a sustained tilt | Health-adjacent. Personal with `device_id` |
+| `posture_event` | `ended_at` | End of a sustained tilt | Health-adjacent |
+| `posture_event` | `deviation_type` | `forward`, `backward`, `left` or `right` | Health-adjacent (posture direction) |
+| `posture_event` | `duration_seconds` | Length of the tilt | Health-adjacent |
+| `posture_event` | `peak_deviation_degrees` | Largest angle in the tilt | Health-adjacent |
+| `posture_event` | `reminder_triggered` | Whether a reminder fired | Behavior, low |
+| `posture_event` | `created_at` | Server time of first upload | Timestamp |
+| `posture_event` | `updated_at` | Server time of last upload | Timestamp |
+| `device_settings` | `device_id` | Owner, references `device.id`, primary key | Pseudonymous link |
+| `device_settings` | `version` | Counter for `If-Match` concurrency | None |
+| `device_settings` | `document` | JSON of toggles and tuning numbers (max 16 KiB) | No free text in the schema or in `SettingsDocument`. Low |
+| `device_settings` | `updated_at` | Server time of last write | Timestamp |
+
+No column holds free text, a name, an IP address, a user agent, a device model or a motion sample.
+The "Data on the server" table above already covers all four tables.
+
+**Logs.** Checked in `application.yml`, `GlobalExceptionHandler.java`,
+`BearerTokenAuthenticationFilter.java`, `TokenService.java` and `NoSecretsInLogsTest.java`.
+- Access log: not configured (no `server.tomcat.accesslog` setting), so Tomcat's default (off) applies.
+  No per-request line is written by the application.
+- `log-request-details: false`. Logger levels keep Spring Web, Spring Security and Hibernate SQL at INFO or WARN.
+- Application logs are only in `GlobalExceptionHandler`: a write conflict is logged at INFO with the
+  exception class name, the HTTP method and the request path; an unexpected error is logged at ERROR
+  with the exception class, the top stack frame and the method and path. Neither logs a message or a body.
+- The request path can hold a session UUID (`/api/v1/sessions/{id}`). It never holds a device id,
+  a token, an IP address or a header value. Query strings are not logged by the application.
+- The token filter never logs. The token is hashed and not kept beyond the filter.
+- `NoSecretsInLogsTest` checks a log capture for the token, a fake token and payload markers on
+  the normal and error paths. CI runs it against PostgreSQL 16 too. It does not cover a database
+  error on PostgreSQL (see OR-6).
+- Conclusion: no personal data in logs, except session UUIDs in paths and the unverified case in OR-6.
+
+**Confirmed claims** (each checked against the file named):
+- Device row holds only the UUID, the token hash and the creation time. No IP, user agent or device model is read or stored (`V1__init.sql` `device`; `DeviceEntity.java`; `DeviceService.register`).
+- Token is 32 bytes from `SecureRandom`, base64url without padding (43 characters), and only its SHA-256 hex is stored (`TokenService.java`). Salting is not needed for a 256-bit random token. The hash comparison is constant time (`TokenService.hashesEqual`), and the lookup is by unique index on the hash.
+- `DELETE /api/v1/devices/me` removes events, sessions, settings and the device row in one transaction, and the token stops working (`DeviceService.erase` is `@Transactional`; `DeviceController`; `DeviceApiTest.eraseRemovesEverythingAndRevokesTheToken`). Foreign keys also cascade (`V1__init.sql`).
+- No raw motion or gravity or attitude is accepted. `SessionUpload`, `EventUpload`, `EventBatch` and `SettingsDocument` are fixed records, and `application.yml` sets `fail-on-unknown-properties: true`.
+- The settings document holds only the four toggles and the `PostureConfiguration` numbers. Axes, baseline and sensitivity are not in `SettingsDocument`.
+- Retention is until erase. No scheduled job or expiry exists in the code (no `@Scheduled`).
+- Actuator exposes only `health`, without details, and no other endpoint (`application.yml` management section; `SecurityConfig` permits only `GET /api/v1/health` and its sub-paths, plus `POST /api/v1/devices` and `/error`).
+- The container runs as UID 10001 (`Dockerfile`). In `docker-compose.yml` the root filesystem is read-only and both ports are bound to 127.0.0.1.
+- The app does not call the server yet: no `URLSession` and no `/api/v1` string in `ios/` or `shared/`.
+- Only `V1__init.sql` exists, so no other tables or columns are stored.
+
+**Corrections** (fixed in place above where the wrong sentence was):
+1. Section 9 "Logs" said error responses do not echo submitted values. They never echo values, but
+   `GlobalExceptionHandler.java` echoes the name of an unknown field (`Unknown field '...'`) and of a
+   field with a wrong type (`Invalid value or type for field '...'`). Also, `NoSecretsInLogsTest` checks
+   the log output only, not the error bodies.
+2. Section 9 "Logs" did not say that log lines contain request paths. Write-conflict and unexpected-error
+   lines log the path, which holds the session UUID for `/api/v1/sessions/{id}`.
+3. Section 9 "Identity" said a lost token can be erased only by an operator. There is no operator tool
+   in the code. Such rows stay until someone deletes them in the database.
+4. R-13 said "TLS only". The server speaks plain HTTP (`server/README.md`, "TLS is expected to end at a
+   reverse proxy"). Nothing in the code enforces TLS or HSTS (see OR-3).
+5. The proxy advice should also cover query strings. `GET /api/v1/analytics/summary` sends `from`, `to`
+   and `tz` in the URL (`SummaryController.java`). The time zone is not stored, but a proxy log would keep it.
+
+**Open risks** (every row has an owner role; issue numbers are the open issues from the tracker):
+
+| Risk | Severity | Owner role | Issue |
+|---|---|---|---|
+| OR-1: no rate limit on `POST /devices` or on writes, and no cap on the number of sessions per device (only events per session are capped) | medium | Backend | 12 |
+| OR-2: no token rotation. A leaked token gives full access until erase; a lost token leaves data that nobody can reach | medium | Backend | 13 |
+| OR-3: the server speaks plain HTTP. TLS, HSTS and proxy settings are not defined in code. `application.yml` falls back to the local database password `align` if the environment variable is missing | medium | Backend + Lead | 14 |
+| OR-4: database backups and their retention are not defined, so erased rows may survive in backups (R-15) | low | Lead | 15 |
+| OR-5: no automatic expiry, and no log retention is defined. Logs can keep session UUIDs after erase (R-08, §8 question 2) | low | Lead | 15 |
+| OR-6: a PostgreSQL error (for example a unique key violation on `device_id, session_id`) may be written to a Hibernate WARN log with the key values. Not verified on PostgreSQL; no test covers it | low | Backend | needs issue |
+| OR-7: error bodies echo the names of client-sent JSON fields (`Unknown field '...'`) | low | Backend | needs issue |
+| OR-8: the Keychain storage of the token and the sync client are not built (F-10 is todo), so the client side of R-13 cannot be checked | low | iOS | 11 |
+| OR-9: `server/README.md` (line 118) and `api-contracts.md` (line 370) repeat the old wording of the logging and retention claims. They were not edited in this review (outside the allowed files) | low | Backend | needs issue |
 
 ## 10. Diagnostic motion recording (D-017 (d), F-11)
 
