@@ -141,8 +141,10 @@ last sample are applied at the end. Types: `beginCalibration`, `cancelCalibratio
 - `g` — `MotionSample.gravity` in the head frame, in g, 5 decimals. Optional: if absent the
   pipeline derives gravity from `q` assuming a Z-up world (`q.conjugate.rotate((0,0,-1))`).
 - `r` — optional `rotationRate` `[x, y, z]` rad/s (not used by the pipeline; not written today).
-- `sensorLocation` is not part of the format: the pipeline ignores it (earbud hand-off is not
-  treated as an interrupt; see docs/research/algorithm-evaluation.md).
+- `e` (optional, recordings only): the earbud that sent the sample (`sensorLocation`), `"L"` or
+  `"R"`; left out when unknown. The pipeline ignores it (earbud hand-off is not treated as an
+  interrupt; see docs/research/algorithm-evaluation.md). The replay tool uses it to print how far
+  gravity moves when the sending earbud changes.
 
 ### `expected` vs `reference`
 - `expected` is derived from the **noise-free scripted truth**, not from the detector: an
@@ -206,7 +208,7 @@ have: `schemaVersion`, `name`, `sampleRateHz`, `startTimestamp`, `samples` (same
   "config": { "forwardThresholdDegrees": 15.0 },
   "baseline": { "gravity": [0.05, 0.14, -0.99], "version": 3, "sampleCount": 251 },
   "actions": [ { "t": 1240.0, "type": "beginAxisCalibration" } ],
-  "samples": [ {"t":1234.56,"q":[-0.076,-0.0221,-0.0465,0.9958],"g":[-0.05198,0.15071,-0.98721]} ]
+  "samples": [ {"t":1234.56,"q":[-0.076,-0.0221,-0.0465,0.9958],"g":[-0.05198,0.15071,-0.98721],"e":"L"} ]
 }
 ```
 
