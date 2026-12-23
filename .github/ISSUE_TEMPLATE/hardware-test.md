@@ -58,6 +58,7 @@ agree may be used to tune Align; notes must not contain names.
 - [ ] Sitting upright at a desk (2 min)
 - [ ] Slouching at a desk (2 min)
 - [ ] Looking down at a phone (2 min)
+- [ ] Head still, one AirPod out and back in, then the other (left and right earbud check)
 
 ## Anything else
 

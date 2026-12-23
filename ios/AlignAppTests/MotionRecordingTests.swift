@@ -25,7 +25,7 @@ final class MotionRecordingEncoderTests: XCTestCase {
                 gravity: Vector3(x: -0.05198, y: 0.15071, z: -0.98721),
                 rotationRate: i == 0 ? Vector3(x: 0.01, y: -0.02, z: 0.03) : nil,
                 userAcceleration: Vector3(x: 0.1, y: 0.2, z: 0.3),
-                sensorLocation: .headphoneLeft
+                sensorLocation: [.headphoneLeft, .headphoneRight, .unknown][i % 3]
             )
         }
         var configuration = PostureConfiguration.default
@@ -109,8 +109,9 @@ final class MotionRecordingEncoderTests: XCTestCase {
         XCTAssertEqual(first["g"] as? [Double], [-0.05198, 0.15071, -0.98721])
         XCTAssertEqual(first["r"] as? [Double], [0.01, -0.02, 0.03])
         XCTAssertNil(samples[1]["r"])
+        XCTAssertEqual(samples.map { $0["e"] as? String }, ["L", "R", nil], "the sending earbud; left out when unknown")
         for sample in samples {
-            XCTAssertEqual(Set(sample.keys).subtracting(["t", "q", "g", "r"]), [], "only documented sample keys")
+            XCTAssertEqual(Set(sample.keys).subtracting(["t", "q", "g", "r", "e"]), [], "only documented sample keys")
         }
     }
 
