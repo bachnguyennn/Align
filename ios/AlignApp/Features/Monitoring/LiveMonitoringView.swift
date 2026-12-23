@@ -127,6 +127,7 @@ struct DemoControlsView: View {
                 }
             }
             .pickerStyle(.menu)
+            .accessibilityIdentifier("demo-scenario")
             .frame(minHeight: Theme.minimumTapTarget)
 
             if controller.demoScenario == .manual {

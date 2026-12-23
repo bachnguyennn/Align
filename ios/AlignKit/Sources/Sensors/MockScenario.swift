@@ -20,6 +20,9 @@ public enum MockScenario: String, CaseIterable, Sendable {
     /// Streams 20 s, disconnects for 10 s (`.waitingForHeadphones`), then reconnects and
     /// keeps streaming. The sensor location switches from the left to the right bud.
     case disconnectMidSession
+    /// Streams 10 s, then sends nothing for 15 s while still `.connected`, like AirPods that go
+    /// quiet. Repeats every 25 s.
+    case stallMidSession
     /// Reports `.unavailable(.motionNotSupported)` and emits no samples.
     case unavailable
     /// Reports `.unavailable(.notAuthorized)` and emits no samples.
