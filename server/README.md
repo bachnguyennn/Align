@@ -134,4 +134,4 @@ contract.
   instance or add a proxy limit. Client addresses and tokens are never logged.
 - **Not yet done** (needed before a public deployment): TLS termination and HSTS at the edge,
   a proxy-level rate limit as a second layer, database backups and their retention, monitoring.
-  See `docs/agents/reports/backend.md`.
+  See `DEPLOY.md` (proposed steps for a test instance).
