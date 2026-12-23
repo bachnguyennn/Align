@@ -40,7 +40,7 @@ compiled or run is at most `in review`.
 |---|---|---|---|---|---|---|
 | B-01 | Sync server v1: contract, device auth, sessions/events upsert, summary, settings | Backend | D-018 | done (154 tests on H2 and PostgreSQL 16 in CI, run 41246932183) | `server/`, `docs/agents/api-contracts.md` | CI `server` |
 | B-02 | Rate limiting (esp. `POST /devices`), token rotation | Backend | B-01 | done (issues 12 and 13) | `server/` | CI `server` |
-| B-03 | Deployment: host, TLS/HSTS, backups, monitoring, privacy policy, App Store label | Backend + Lead | B-02 | todo (needs user decisions) | | |
+| B-03 | Deployment: host, TLS/HSTS, backups, monitoring, privacy policy, App Store label | Backend + Lead | B-02 | proposed in D-025, waiting for the owner; nothing deployed | `server/DEPLOY.md` | Backup and restore commands and the Compose file syntax checked locally; the full steps were not run on a host |
 | F-10 | Opt-in sync toggle, Keychain token, upload queue with per-row dirty flag | Frontend | B-01 | todo | | |
 | F-11 | Guided-nod calibration step, sample watchdog, Diagnostics motion recording (D-017) | Frontend | A-06 | done (app 57 tests, run 41249672959; not run on device) | `CalibrationView`, `SampleWatchdog`, `MotionRecording` | CI + hardware test |
 | F-12 | Dashboard banner when the sensor stream stalls (watchdog) | Frontend | F-11 | in review | `Features/Monitoring/StallBanner.swift`, Home and Live view | `StallBannerTests` in demo mode, light and dark with XXL text (iPhone 15 simulator, iOS 17.2); not run on device |
