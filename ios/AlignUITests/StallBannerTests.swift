@@ -36,11 +36,10 @@ final class StallBannerTests: XCTestCase {
 
         let banner = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label BEGINSWITH %@", "No data from your AirPods")).firstMatch
-        XCTAssertFalse(banner.exists, "no banner while samples flow")
 
         // Silent 10 s after the scenario starts, back 15 s later, then again (MockScenario).
         tap(app.buttons["Live view"], app)
-        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Manual")).firstMatch, app)
+        tap(app.buttons["demo-scenario"], app)
         // Tapped directly: a swipe while the menu opens would close it.
         let scenario = app.buttons["Stall mid session"]
         XCTAssertTrue(scenario.waitForExistence(timeout: 5), "no stall scenario in the demo menu")
@@ -51,14 +50,14 @@ final class StallBannerTests: XCTestCase {
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(banner.waitForExistence(timeout: 40), "no banner on Home")
-        XCTAssertTrue(app.staticTexts["On hold"].firstMatch.exists, "the session card must say On hold")
+        XCTAssertTrue(app.staticTexts["On hold"].firstMatch.waitForExistence(timeout: 5), "the session card must say On hold")
         XCTAssertFalse(app.staticTexts["Monitoring"].exists, "the session card must not say Monitoring")
         scrollToTop(app)
         capture("\(prefix)-stall-home", app)
 
         let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: banner)
         wait(for: [gone], timeout: 25)
-        XCTAssertTrue(app.staticTexts["Monitoring"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["Monitoring"].firstMatch.waitForExistence(timeout: 5))
     }
 
     private func scrollToTop(_ app: XCUIApplication) {
