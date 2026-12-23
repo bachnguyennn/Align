@@ -400,5 +400,5 @@ the same `If-Match` cannot both win. On 412 the client GETs, merges and retries.
 | `device_settings` | version, canonical JSON document, updatedAt | baseline, axes |
 
 Retention: until the user deletes it (`DELETE /sessions` for the history, `DELETE /devices/me` for
-everything); no automatic expiry (D-024, proposed). No backups, analytics or logs of
+everything); no automatic expiry (D-024). No backups, analytics or logs of
 payloads exist yet (not deployed). See `docs/research/privacy-review.md` §9.

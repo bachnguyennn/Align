@@ -176,7 +176,7 @@ attitude, the `NeutralBaseline`, learned axes, diagnostic motion recordings (D-0
 - **Identity**: anonymous per install. Whoever holds the token can read that device's data, so the
   app must keep it in the Keychain; losing it makes the data unreachable. The code has no operator
   tool, so such rows stay until someone removes them from the database directly. No cross-device linking exists.
-- **Retention**: until the user deletes it. There is no automatic expiry in v1 (D-024, proposed;
+- **Retention**: until the user deletes it. There is no automatic expiry in v1 (D-024;
   the same rule as on the phone, D-012). Database backups are kept 14 days (D-025, proposed), so deleted data
   is gone from them after at most 14 days. Restoring one brings back what was deleted since.
 - **Erase**: `DELETE /api/v1/devices/me` deletes events, sessions, settings and the registration in
@@ -302,7 +302,7 @@ The "Data on the server" table above already covers all four tables.
 | OR-2: no token rotation. A leaked token gives full access until erase; a lost token leaves data that nobody can reach | medium | Backend | 13 |
 | OR-3: the server speaks plain HTTP. TLS, HSTS and proxy settings are not defined in code. `application.yml` falls back to the local database password `align` if the environment variable is missing | medium | Backend + Lead | 14 |
 | OR-4: database backups and their retention are not defined, so erased rows may survive in backups (R-15) | low | Lead | 15 |
-| OR-5: no automatic expiry (D-024 proposes "until deleted"), and no log retention is defined. Logs can keep session UUIDs after erase (R-08, §8 question 2) | low | Lead | 15 |
+| OR-5: no automatic expiry (D-024: kept until deleted), and no log retention is defined. Logs can keep session UUIDs after erase (R-08, §8 question 2) | low | Lead | 15 |
 | OR-6: fixed. A database error (for example a unique key violation on `device_id, session_id`) was logged at ERROR with the key values by Hibernate `SqlExceptionHelper`. That logger is now off, and `DatabaseErrorLogTest` checks the log on H2 and on PostgreSQL 16 in CI | low | Backend | 38 |
 | OR-7: fixed on branch `NEEDS_CRIS_REVIEW/server-no-field-echo`. Unknown JSON field names are no longer echoed (`Unknown field.`); known field names are still named | low | Backend | 37 |
 | OR-8: the Keychain storage of the token and the sync client are not built (F-10 is todo), so the client side of R-13 cannot be checked | low | iOS | 11 |
