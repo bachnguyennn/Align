@@ -17,7 +17,7 @@ host yet.
 | Secrets | One file, `server/.env`, on the host, readable only by its owner. Never in git | Whoever runs the host |
 | Backups | `pg_dump` every night, kept 14 days, then deleted | Owner |
 | Monitoring | An outside uptime check on `/api/v1/health` every 5 minutes that sends a mail | Owner |
-| Logs | Docker keeps at most 3 files of 10 MB per service. Caddy writes no access log | Backend |
+| Logs | Docker keeps at most 3 files of 10 MB per service. Caddy writes no access log. Server logs can hold session ids in request paths | Backend |
 | Privacy policy | Not written yet. Needed before real users | Owner |
 | App Store privacy label | Changes when the app's sync ships, not before (privacy review, section 9) | Owner |
 
@@ -108,13 +108,15 @@ Run everything from the `server/` folder of a clone of this repository.
    `ALIGN_TRUST_FORWARDED_FOR` is safe here only because the server has no public port and Caddy
    replaces the header that a client sends.
 
-4. Start it. The first build takes a few minutes.
+4. Check that `dig +short sync.example.org` prints the address of the server. Without that, Caddy
+   cannot get a certificate. Then start it. The first build takes a few minutes.
 
    ```sh
    docker compose -f compose.deploy.yml up --build -d
    ```
 
 5. Check it from another computer. Expect `{"status":"UP"}` and a `strict-transport-security` line.
+   That line makes browsers insist on HTTPS for this domain for a year, so use a domain you can keep on HTTPS.
 
    ```sh
    curl -si https://sync.example.org/api/v1/health
@@ -125,6 +127,7 @@ Run everything from the `server/` folder of a clone of this repository.
 Make one by hand first:
 
 ```sh
+umask 077
 mkdir -p -m 700 backups
 docker compose -f compose.deploy.yml exec -T db pg_dump -U align -Fc align > "backups/align-$(date +%F).dump"
 ```
@@ -135,7 +138,10 @@ Then run it every night with `crontab -e` (replace `/srv/align` with the path of
 15 3 * * * cd /srv/align/server && umask 077 && docker compose -f compose.deploy.yml exec -T db pg_dump -U align -Fc align > backups/align-$(date +\%F).dump && find backups -name '*.dump' -mtime +13 -delete
 ```
 
-Restore one. This replaces the current data:
+The user who owns this cron job must be allowed to run Docker, which is as powerful as root. If
+`pg_dump` fails, old backups are kept, but nobody is told: see "Before real users".
+
+Restore one (use the name of the newest file). This replaces the current data:
 
 ```sh
 docker compose -f compose.deploy.yml stop server
@@ -163,6 +169,7 @@ so going back to an older version needs the backup.
 - [ ] The owner has confirmed D-025 and picked a provider and a region
 - [ ] A restore was tried on a second server
 - [ ] The uptime check has sent a test alert to a person
+- [ ] Someone is told when the newest backup is older than a day or empty
 - [ ] Backups are copied off the server and are encrypted there
 - [ ] A privacy policy is published
 - [ ] A rate limit at the proxy or the provider, as a second layer
