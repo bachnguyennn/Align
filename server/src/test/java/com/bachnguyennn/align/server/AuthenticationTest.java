@@ -34,6 +34,7 @@ class AuthenticationTest extends ApiTestSupport {
                 Arguments.of(HttpMethod.PUT, "/api/v1/sessions/" + id),
                 Arguments.of(HttpMethod.GET, "/api/v1/sessions/" + id),
                 Arguments.of(HttpMethod.GET, "/api/v1/sessions"),
+                Arguments.of(HttpMethod.DELETE, "/api/v1/sessions"),
                 Arguments.of(HttpMethod.PUT, "/api/v1/sessions/" + id + "/events"),
                 Arguments.of(HttpMethod.GET, "/api/v1/analytics/summary?from=2026-03-01&to=2026-03-07&tz=UTC"),
                 Arguments.of(HttpMethod.GET, "/api/v1/settings"),

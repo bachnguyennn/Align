@@ -15,6 +15,7 @@ import java.util.UUID;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -55,6 +56,13 @@ public class SessionController {
             @RequestParam(name = "limit", required = false) Integer limit,
             @RequestParam(name = "cursor", required = false) String cursor) {
         return service.listSessions(device.deviceId(), parseInstant("since", since), limit, cursor);
+    }
+
+    /** Deletes all of the device's sessions and events; the device and its settings stay. */
+    @DeleteMapping
+    public ResponseEntity<Void> deleteSessions(@AuthenticationPrincipal DevicePrincipal device) {
+        service.deleteAllSessions(device.deviceId());
+        return ResponseEntity.noContent().build();
     }
 
     /** Batch upsert of this session's events by client UUID. */
