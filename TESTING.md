@@ -140,7 +140,8 @@ you leave the Diagnostics screen.
    Keep your head still the whole time. If the recording stops early, start again and note it.
 7. Attach the `.json` files to your hardware test issue (section 7); zip them if GitHub
    refuses the upload. They contain only motion values, which earbud sent them, your calibration
-   and settings, the app version, the iPhone model identifier (e.g. `iPhone16,1`, not your phone's name) and your note.
+   and settings, the app version, the iPhone model identifier (e.g. `iPhone16,1`, not your phone's
+   name) and your note.
 
 ## 7. Report back
 
