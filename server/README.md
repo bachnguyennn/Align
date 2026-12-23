@@ -83,6 +83,7 @@ ALIGN_TEST_EXPECT_DATABASE=PostgreSQL ./mvnw -B -ntp verify
 | `SessionApiTest` | Create (201) / identical repeat (200, unchanged) / update (200); open sessions; µs truncation; every bound and cross-field rule (422 with field); malformed JSON variants (400); 415 |
 | `EventApiTest` | Batch upsert counts, idempotent retry, partial updates, ordering, 404 for unknown session, 409 for an id reused across sessions, batch limits, per-field validation, raw-motion fields rejected |
 | `IsolationTest` | A device cannot read, list, summarize or extend another device's data; reused UUIDs stay independent; settings and erase are per device |
+| `DeleteHistoryTest` | Deleting the history keeps the device and settings, leaves other devices alone and is safe to repeat |
 | `PaginationTest` | Keyset pages cover every session once; last page has `nextCursor: null`; `since`; invalid parameters |
 | `SummaryApiTest` | Per-day sums with zero days, a session crossing midnight, Los Angeles / Tokyo / UTC attribution, the 25-hour DST day in Berlin, no rounding, range limits |
 | `SettingsApiTest` | Version 0 → 1 → 2, stale/weak/malformed `If-Match` → 412, missing → 428, `*`, identical write keeps the version, 304, bounds (422), `axes`/baseline/wrong types rejected (400) |
@@ -101,6 +102,7 @@ ALIGN_TEST_EXPECT_DATABASE=PostgreSQL ./mvnw -B -ntp verify
 | PUT | `/api/v1/sessions/{id}` | Idempotent upsert by client UUID (201 / 200) |
 | GET | `/api/v1/sessions/{id}` | One session with its events |
 | GET | `/api/v1/sessions?since=&limit=&cursor=` | Sessions changed since an instant, keyset-paginated |
+| DELETE | `/api/v1/sessions` | Delete all sessions and events; the device and its settings stay |
 | PUT | `/api/v1/sessions/{id}/events` | Batch upsert of the session's events (≤ 500) |
 | GET | `/api/v1/analytics/summary?from=&to=&tz=` | Daily totals computed like the app |
 | GET / PUT | `/api/v1/settings` | Settings document; PUT needs `If-Match: "<version>"` |

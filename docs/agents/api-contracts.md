@@ -93,6 +93,7 @@ values are not acceptable. **[proposal]**
 | PUT | `/api/v1/sessions/{id}` | bearer | Idempotent upsert of one session (client UUID) |
 | GET | `/api/v1/sessions/{id}` | bearer | One session with its events **[proposal]** |
 | GET | `/api/v1/sessions?since=&limit=&cursor=` | bearer | Page through sessions changed since an instant |
+| DELETE | `/api/v1/sessions` | bearer | Delete the history (sessions and events); keep the device and settings |
 | PUT | `/api/v1/sessions/{id}/events` | bearer | Batch upsert of that session's events (client UUIDs) |
 | GET | `/api/v1/analytics/summary?from=&to=&tz=` | bearer | Daily aggregates, computed like the app |
 | GET | `/api/v1/settings` | bearer | The settings document + version (ETag) |
@@ -230,6 +231,17 @@ must treat the cursor as opaque. A changed event also bumps its session's `updat
 Sync recipe **[proposal]**: remember the server time of the newest `updatedAt` seen; next time
 call with `since` = that value minus 1 minute (overlap tolerates concurrent commits; duplicates
 are harmless because applying a session is idempotent).
+
+#### `DELETE /api/v1/sessions`
+
+Deletes, in one transaction, all of the calling device's sessions and posture events. The device
+row, its token and the settings document stay, so this is the server side of the app's "Delete all
+history" (D-012, D-024). No body, no parameters. `204 No Content`, also when there was nothing to
+delete, so a retry is safe. Other devices are unaffected.
+
+Two rules for a sync client:
+- Drop queued uploads before calling it. An upload that arrives later creates the session again.
+- `GET /api/v1/sessions?since=` does not report deletions.
 
 ### 4.3 Posture events
 
@@ -387,5 +399,6 @@ the same `If-Match` cannot both win. On 412 the client GETs, merges and retries.
 | `posture_event` | the event fields above + device/session refs, createdAt, updatedAt | raw motion, gravity, attitude |
 | `device_settings` | version, canonical JSON document, updatedAt | baseline, axes |
 
-Retention: until the device erases it (`DELETE /devices/me`). No backups, analytics or logs of
+Retention: until the user deletes it (`DELETE /sessions` for the history, `DELETE /devices/me` for
+everything); no automatic expiry (D-024, proposed). No backups, analytics or logs of
 payloads exist yet (not deployed). See `docs/research/privacy-review.md` §9.
