@@ -147,6 +147,13 @@ public class SessionService {
         return new EventBatchResult(created, updated, unchanged);
     }
 
+    /** Deletes the device's history (sessions and events). Its registration, token and settings stay. */
+    @Transactional
+    public void deleteAllSessions(UUID deviceId) {
+        events.deleteAllByDevice(deviceId);
+        sessions.deleteAllByDevice(deviceId);
+    }
+
     private SessionEntity requireSession(UUID deviceId, UUID sessionId) {
         // Same answer for "does not exist" and "belongs to another device": nothing leaks.
         return sessions.findByDeviceIdAndSessionId(deviceId, sessionId)
