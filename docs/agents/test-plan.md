@@ -46,11 +46,11 @@ Read results without logging in: `scripts/ci-status.sh [branch]`.
 | SIM-04 | `briefGlanceDown` | Deviating flashes only; no reminder; no stored episode | |
 | SIM-05 | `lateralTilt` (≈20° right, 45 s) | One `right` reminder; one `right` episode | |
 | SIM-06 | `disconnectMidSession` | Disconnected state shown within 1 s of the gap; open episode closed; monitoring resumes on reconnect without recalibrating | |
-| SIM-11 | `stallMidSession` during a session | "No data from your AirPods" on Home and in Live view within about 2 s of the silence, session card says "On hold", both clear on the next sample (automated in `StallBannerTests`) | |
 | SIM-07 | `unavailable` / `permissionDenied` | Correct explanation and recovery path (Settings deep link for denied) | |
 | SIM-08 | `manual` with the tilt slider | Orientation indicator follows sign conventions (forward = chin down, right = right ear down) | |
 | SIM-09 | Accessibility: Dynamic Type XXXL, VoiceOver, dark mode, reduced motion | All controls reachable and labeled; no clipped text | |
 | SIM-10 | Privacy & Data → delete all | Sessions, events and baseline gone; app returns to needs-calibration | |
+| SIM-11 | `stallMidSession` during a session | "No data from your AirPods" on Home and in Live view, session card says "On hold", both clear on the next sample (`StallBannerTests`; the delay itself, `maxSampleGap` + 0.5 s, is in `SampleWatchdogTests`) | |
 
 ## 2. Physical device protocol (iPhone + AirPods Pro)
 
