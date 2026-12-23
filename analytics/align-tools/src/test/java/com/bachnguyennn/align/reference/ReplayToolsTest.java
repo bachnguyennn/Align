@@ -88,6 +88,33 @@ class ReplayToolsTest {
         assertTrue(text.contains("neutral calibration succeeded"), text);
     }
 
+    /** Issue 2: the sending earbud ({@code e}) gives one line per switch with the gravity jump. */
+    @Test
+    void replayReportsTheGravityJumpWhenTheEarbudSwitches(@TempDir Path dir) throws IOException {
+        ObjectNode rec = Json.object();
+        rec.put("schemaVersion", 1);
+        rec.put("name", "switch");
+        rec.putObject("recording").put("device", "test");
+        rec.put("sampleRateHz", 25);
+        var samples = rec.putArray("samples");
+        double angle = Math.toRadians(10);
+        for (int i = 0; i < 100; i++) {
+            boolean left = i < 50;
+            ObjectNode s = samples.addObject();
+            s.put("t", i * 0.04);
+            s.set("q", Json.array(0, 0, 0, 1));
+            s.set("g", left ? Json.array(0, 0, -1) : Json.array(Math.sin(angle), 0, -Math.cos(angle)));
+            s.put("e", left ? "L" : "R");
+        }
+        Path path = dir.resolve("switch.json");
+        Files.writeString(path, Json.dumps(rec, 2), StandardCharsets.UTF_8);
+        String text = runReplay(path.toString());
+        assertTrue(text.contains("earbud switch at t 2.00: L to R"), text);
+        assertTrue(text.contains("moved 10.0 deg"), text);
+        assertEquals(1, text.split("earbud switch at", -1).length - 1, text);
+        assertTrue(!runReplay(fixture("steady_neutral").toString()).contains("earbud switch"));
+    }
+
     @Test
     void percentileIsNearestRank() {
         double[] v = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};

@@ -73,6 +73,45 @@ public final class Replay {
         return "(" + f(v.x(), 4) + ", " + f(v.y(), 4) + ", " + f(v.z(), 4) + ")";
     }
 
+    /**
+     * One line per change of the sending earbud (sample key {@code e}, "L" or "R"), with the mean
+     * gravity over up to 1 s on each side of the change and the angle between them. With the head
+     * still, that angle is how much the two earbuds disagree (issue 2). Empty without {@code e}.
+     */
+    static String earbudSwitches(JsonNode fx, List<MotionSample> samples) {
+        StringBuilder out = new StringBuilder();
+        JsonNode raw = fx.get("samples");
+        int previous = -1;
+        for (int i = 0; i < samples.size(); i++) {
+            String side = raw.get(i).path("e").asText("");
+            if (side.isEmpty()) {
+                continue;
+            }
+            if (previous >= 0 && !side.equals(raw.get(previous).get("e").asText())) {
+                Vec3 before = meanGravity(raw, samples, previous, -1);
+                Vec3 after = meanGravity(raw, samples, i, 1);
+                out.append("  earbud switch at t ").append(f(samples.get(i).timestamp(), 2)).append(": ")
+                        .append(raw.get(previous).get("e").asText()).append(" to ").append(side)
+                        .append(", gravity ").append(vec(before)).append(" to ").append(vec(after))
+                        .append(", moved ").append(f(Geometry.angleBetweenDegrees(before, after), 1)).append(" deg\n");
+            }
+            previous = i;
+        }
+        return out.toString();
+    }
+
+    /** Mean gravity from {@code start} in direction {@code step}, same earbud, up to 1 s away. */
+    private static Vec3 meanGravity(JsonNode raw, List<MotionSample> samples, int start, int step) {
+        String side = raw.get(start).get("e").asText();
+        Vec3 sum = Geometry.ZERO;
+        for (int i = start; i >= 0 && i < samples.size() && side.equals(raw.get(i).path("e").asText(""))
+                && Math.abs(samples.get(i).timestamp() - samples.get(start).timestamp()) <= 1.0; i += step) {
+            MotionSample s = samples.get(i);
+            sum = Geometry.add(sum, s.gravity() != null ? s.gravity() : Geometry.gravityInHeadFrame(s.attitude()));
+        }
+        return Geometry.normalized(sum);
+    }
+
     /** A readable summary of replaying {@code fx} with {@code overrides} (may be null). */
     public static String summarize(String label, JsonNode fx, JsonNode overrides) {
         PostureConfiguration config = configuration(fx, overrides);
@@ -125,6 +164,8 @@ public final class Replay {
                 .append(" s after t ").append(f(gapAt, 2))
                 .append(largestGap > config.maxSampleGap() ? " (> maxSampleGap: acts as an interrupt)" : "")
                 .append('\n');
+
+        out.append(earbudSwitches(fx, samples));
 
         // Learned axes.
         HeadAxisConvention learned = result.learnedAxes();
