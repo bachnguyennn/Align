@@ -135,9 +135,13 @@ you leave the Diagnostics screen.
    - sitting upright at a desk,
    - slouching at a desk (head drifting forward as when reading a laptop),
    - looking down at a phone in your hands.
-6. Attach the three `.json` files to your hardware test issue (section 7); zip them if GitHub
-   refuses the upload. They contain only motion values, your calibration and settings, the app
-   version, the iPhone model identifier (e.g. `iPhone16,1`, not your phone's name) and your note.
+6. For the left and right earbud check, record one more session with both AirPods in: sit
+   still, take one out, wait 10 s, put it back, wait 10 s, then do the same with the other one.
+   Keep your head still the whole time. If the recording stops early, start again and note it.
+7. Attach the `.json` files to your hardware test issue (section 7); zip them if GitHub
+   refuses the upload. They contain only motion values, which earbud sent them, your calibration
+   and settings, the app version, the iPhone model identifier (e.g. `iPhone16,1`, not your phone's
+   name) and your note.
 
 ## 7. Report back
 

@@ -50,6 +50,7 @@ Read results without logging in: `scripts/ci-status.sh [branch]`.
 | SIM-08 | `manual` with the tilt slider | Orientation indicator follows sign conventions (forward = chin down, right = right ear down) | |
 | SIM-09 | Accessibility: Dynamic Type XXXL, VoiceOver, dark mode, reduced motion | All controls reachable and labeled; no clipped text | |
 | SIM-10 | Privacy & Data → delete all | Sessions, events and baseline gone; app returns to needs-calibration | |
+| SIM-11 | `stallMidSession` during a session | "No data from your AirPods" on Home and in Live view, session card says "On hold", both clear on the next sample (`StallBannerTests`; the delay itself, `maxSampleGap` + 0.5 s, is in `SampleWatchdogTests`) | |
 
 ## 2. Physical device protocol (iPhone + AirPods Pro)
 

@@ -249,6 +249,18 @@ final class MockMotionGeneratorTests: XCTestCase {
         XCTAssertEqual(generator.sample(index: 25 * 35, startTimestamp: 0)?.sensorLocation, .headphoneRight)
     }
 
+    func testStallMidSessionGoesSilentWhileConnectedAndRepeats() {
+        let generator = MockMotionGenerator(scenario: .stallMidSession, sampleRateHz: 25)
+        for t in stride(from: 0, to: 60, by: 1) {
+            XCTAssertEqual(generator.connectionState(at: TimeInterval(t)), .connected)
+        }
+        XCTAssertNotNil(generator.sample(index: 25 * 10 - 1, startTimestamp: 0))
+        XCTAssertNil(generator.sample(index: 25 * 10, startTimestamp: 0))
+        XCTAssertNil(generator.sample(index: 25 * 25 - 1, startTimestamp: 0))
+        XCTAssertNotNil(generator.sample(index: 25 * 25, startTimestamp: 0))
+        XCTAssertNil(generator.sample(index: 25 * 40, startTimestamp: 0))
+    }
+
     func testUnavailableScenariosProduceNoSamples() {
         let unavailable = MockMotionGenerator(scenario: .unavailable)
         XCTAssertEqual(unavailable.connectionState(at: 0), .unavailable(.motionNotSupported))

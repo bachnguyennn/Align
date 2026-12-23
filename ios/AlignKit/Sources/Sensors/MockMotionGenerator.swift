@@ -87,9 +87,14 @@ struct MockMotionGenerator: Sendable {
                 return .waitingForHeadphones
             }
             return .connected
-        case .manual, .steadyNeutral, .gradualForwardSlouch, .briefGlanceDown, .lateralTilt:
+        case .manual, .steadyNeutral, .gradualForwardSlouch, .briefGlanceDown, .lateralTilt, .stallMidSession:
             return .connected
         }
+    }
+
+    /// Whether the stream is connected but sends no samples at simulated time `t`.
+    func isSilent(at t: TimeInterval) -> Bool {
+        scenario == .stallMidSession && cycleTime(t, period: 25) >= 10
     }
 
     /// Whether the scenario ever produces samples (and so needs a timer).
@@ -97,7 +102,8 @@ struct MockMotionGenerator: Sendable {
         switch scenario {
         case .unavailable, .permissionDenied:
             return false
-        case .manual, .steadyNeutral, .gradualForwardSlouch, .briefGlanceDown, .lateralTilt, .disconnectMidSession:
+        case .manual, .steadyNeutral, .gradualForwardSlouch, .briefGlanceDown, .lateralTilt, .disconnectMidSession,
+             .stallMidSession:
             return true
         }
     }
@@ -159,7 +165,7 @@ struct MockMotionGenerator: Sendable {
                 lateral = 0
             }
             return MockHeadPose(lateralDegrees: lateral)
-        case .disconnectMidSession, .unavailable, .permissionDenied:
+        case .disconnectMidSession, .stallMidSession, .unavailable, .permissionDenied:
             return .neutral
         }
     }
@@ -188,10 +194,10 @@ struct MockMotionGenerator: Sendable {
     // MARK: - Samples
 
     /// The sample for `index`, timestamped `startTimestamp + index / sampleRateHz`.
-    /// Nil while the scenario is not `.connected` at that time.
+    /// Nil while the scenario is not `.connected` at that time, or is connected but silent.
     func sample(index: Int, startTimestamp: TimeInterval) -> MotionSample? {
         let t = time(ofSample: index)
-        guard connectionState(at: t) == .connected else { return nil }
+        guard connectionState(at: t) == .connected, !isSilent(at: t) else { return nil }
         return sample(at: t, timestamp: startTimestamp + t)
     }
 

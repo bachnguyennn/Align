@@ -197,6 +197,11 @@ enum MotionRecordingEncoder {
         if let r = s.rotationRate, isFinite(r) {
             text += ",\"r\":" + compactVector(r, decimals: 4)
         }
+        switch s.sensorLocation {
+        case .headphoneLeft: text += ",\"e\":\"L\""
+        case .headphoneRight: text += ",\"e\":\"R\""
+        case .unknown: break
+        }
         return text + "}"
     }
 

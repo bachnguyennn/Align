@@ -318,8 +318,8 @@ algorithm can be tuned on real head motion. What the app does:
   for this export, stays on the iPhone unless the user shares it, is deleted when they leave the
   screen, and is never uploaded by Align. Nothing is ever recorded automatically.
 - **Contents** (the recording JSON format in `shared/fixtures/README.md`): every `MotionSample`
-  received while recording (timestamp, attitude, gravity, rotation rate; not user acceleration or
-  the earbud side), the baseline (gravity, version, sample count, learned axes) and detection
+  received while recording (timestamp, attitude, gravity, rotation rate and which earbud, left or
+  right, sent it; not user acceleration), the baseline (gravity, version, sample count, learned axes) and detection
   configuration at the start, the calibration actions taken during the recording (neutral
   calibration, nod, cancel, clear learned axes, cooldown reset, interrupts), and a `recording`
   block: app version, **hardware model identifier** (e.g. `iPhone16,1`, from `uname`; never the

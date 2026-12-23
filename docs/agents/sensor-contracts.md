@@ -41,6 +41,7 @@ public enum MockScenario: String, CaseIterable, Sendable {
     case briefGlanceDown        // repeated 3–5 s glances to ~30° forward
     case lateralTilt            // holds ~20° right tilt for 45 s
     case disconnectMidSession   // streams 20 s, disconnects 10 s, reconnects
+    case stallMidSession        // streams 10 s, silent 15 s while still connected, repeats
     case unavailable            // .unavailable(.motionNotSupported)
     case permissionDenied       // .unavailable(.notAuthorized)
 }
